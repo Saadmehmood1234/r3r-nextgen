@@ -34,6 +34,15 @@ import {
   Menu,
   PackageCheck,
   X,
+  Award,
+  TrendingUp,
+  Store,
+  GraduationCap,
+  ShoppingCart,
+  ShoppingBag,
+  Truck,
+  User,
+  UploadCloud,
   type LucideProps,
   Hammer,
 } from "lucide-react";
@@ -75,7 +84,16 @@ const map: Record<string, ComponentType<LucideProps>> = {
   handshake: Handshake,
   clock: Clock,
   external: ExternalLink,
-  mountain:Mountain,
+  mountain: Mountain,
+  award: Award,
+  trendingUp: TrendingUp,
+  store: Store,
+  graduationCap: GraduationCap,
+  shoppingCart: ShoppingCart,
+  shoppingBag: ShoppingBag,
+  truck: Truck,
+  user: User,
+  uploadCloud: UploadCloud,
 };
 
 export default function Icon({

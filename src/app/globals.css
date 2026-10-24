@@ -12,9 +12,9 @@
   --color-red-soft: #fff1f0;
 
   /* Brand orange */
-  --color-ember: #FC4D02;
-  --color-ember-dark: #D94200;
-  --color-ember-soft: #FFE8DE;
+  --color-ember: #fc4d02;
+  --color-ember-dark: #d94200;
+  --color-ember-soft: #ffe8de;
 
   --color-ink: #1f2a22;
   --color-muted: #5f6b62;
@@ -23,7 +23,7 @@
   --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
 
   --radius-card: 1rem;
-  --shadow-soft: 0 8px 20px -12px rgb(60 40 10 / 0.25);
+  --shadow-soft: 0 8px 20px -12px rgb(60 40 10 / 0.15);
 }
 
 html {

@@ -1,24 +1,36 @@
-import { pageMeta } from "@/lib/seo";
-import { PageHero } from "@/components/sections/PageHero";
-import { OemSection } from "@/components/sections/OemSection";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
-import { CtaBanner } from "@/components/sections/CtaBanner";
-export const metadata = pageMeta(
-  "OEM & White Label",
-  "Custom product development, private label and bulk wooden toy manufacturing for brands, retailers and institutions.",
-  "/oem-white-label",
-);
+import CustomisationBranding from "@/components/pages/oem-white-label/Customisationbranding";
+import OemHero from "@/components/pages/oem-white-label/Hero";
+import InquiryForm from "@/components/pages/oem-white-label/Inquiryform";
+import ManufacturingCapability from "@/components/pages/oem-white-label/Manufacturingcapability";
+import OemCta from "@/components/pages/oem-white-label/Oemcta";
+import OemProcess from "@/components/pages/oem-white-label/Oemprocess";
+import OfferCards from "@/components/pages/oem-white-label/Offercards";
+import PrivateLabelQuality from "@/components/pages/oem-white-label/Privatelabelquality";
+import WhatWeManufacture from "@/components/pages/oem-white-label/Whatwemanufacture";
+import WhoWeWorkWith from "@/components/pages/oem-white-label/Whoweworkwith";
+import WhyPartnerOem from "@/components/pages/oem-white-label/Whypartneroem";
+import type { Metadata } from "next";
 
-export default function Page() {
+export const metadata: Metadata = {
+  title: "OEM & White Label Manufacturing | R3R NextGen",
+  description:
+    "OEM and white label manufacturing of wooden toys and children's furniture. Custom product development, private labelling, branded packaging and export-ready supply from R3R NextGen.",
+};
+
+export default function OemWhiteLabelPage() {
   return (
     <>
-      <PageHero
-        title="OEM & White Label Manufacturing"
-        text="Your brand. Our expertise."
-      />
-      <OemSection />
-      <ProcessSteps />
-      <CtaBanner />
+      <OemHero />
+      <OfferCards />
+      <WhyPartnerOem />
+      <WhatWeManufacture />
+      <OemProcess />
+      <CustomisationBranding />
+      <PrivateLabelQuality />
+      <ManufacturingCapability />
+      <WhoWeWorkWith />
+      <InquiryForm />
+      <OemCta />
     </>
   );
 }
