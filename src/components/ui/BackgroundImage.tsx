@@ -224,7 +224,7 @@ export function BackgroundImage({
       )}
 
       <div
-        className={`relative z-10 flex h-full flex-col justify-center gap-3 p-6 md:p-10 ${aligns[align]}`}
+        className={`relative z-10 flex h-full flex-col justify-center gap-3 p-4 sm:p-6 md:p-10 ${aligns[align]}`}
       >
         {children}
       </div>

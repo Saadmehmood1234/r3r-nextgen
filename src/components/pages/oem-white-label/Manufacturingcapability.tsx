@@ -38,7 +38,7 @@ export default function ManufacturingCapability() {
           />
         </Reveal>
 
-        <RevealGroup className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:max-w-[70%] lg:grid-cols-6">
+        <RevealGroup className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:max-w-[70%] lg:grid-cols-3 xl:grid-cols-6">
           {capabilities.map((c) => (
             <RevealItem key={c.title} className="h-full">
               <div className="card flex h-full flex-col items-center gap-3 border border-leaf-dark/5 p-4 text-center">

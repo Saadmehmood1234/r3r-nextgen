@@ -21,7 +21,7 @@ export function Footer() {
         <div className="flex flex-col gap-2 md:pr-6">
           <Logo
             image="/images/logo/dark-logo.png"
-            alt="Eddems"
+            alt="R3R NextGen"
             className="w-32"
           />
           <p className="text-md">(OPC) Pvt. Ltd.</p>

@@ -43,6 +43,7 @@ import {
   Truck,
   User,
   UploadCloud,
+  ChevronDown,
   type LucideProps,
   Hammer,
 } from "lucide-react";
@@ -94,6 +95,7 @@ const map: Record<string, ComponentType<LucideProps>> = {
   truck: Truck,
   user: User,
   uploadCloud: UploadCloud,
+  chevronDown: ChevronDown,
 };
 
 export default function Icon({

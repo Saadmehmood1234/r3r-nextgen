@@ -21,7 +21,7 @@ export default function WhyPartnerOem() {
             text="A reliable manufacturing partner for high-quality, safe and sustainable wooden toys and children's furniture."
           />
         </Reveal>
-        <RevealGroup className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <RevealGroup className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
           {partnerPoints.map((p) => (
             <RevealItem key={p.title} className="h-full">
               <div className="card h-full border border-leaf-dark/5 p-5 text-center">

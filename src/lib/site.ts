@@ -10,14 +10,50 @@ export const site = {
   address: "Greater Noida, India",
 };
 
-export const nav = [
+export type NavChild = {
+  label: string;
+  description: string;
+  href: string;
+  icon: string;
+};
+
+export type NavItem = {
+  label: string;
+  href: string;
+  children?: NavChild[];
+};
+
+export const nav: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
+  {
+    label: "Manufacturing",
+    href: "/manufacturing",
+    children: [
+      {
+        label: "Manufacturing Process",
+        description: "Our end-to-end manufacturing approach",
+        href: "/manufacturing",
+        icon: "settings",
+      },
+      {
+        label: "OEM Manufacturing",
+        description: "Custom product development & contract manufacturing",
+        href: "/oem-white-label#oem",
+        icon: "blocks",
+      },
+      {
+        label: "White Label Manufacturing",
+        description: "Ready-to-market products under your brand",
+        href: "/oem-white-label#white-label",
+        icon: "tag",
+      },
+    ],
+  },
   { label: "Products", href: "/products" },
-  { label: "Manufacturing & Global Supply", href: "/manufacturing" },
-  { label: "OEM & White Label", href: "/oem-white-label" },
-  { label: "Quality & Sustainability", href: "/quality-sustainability" },
-  { label: "Contact", href: "/contact" },
+  { label: "Global Supply", href: "/manufacturing#global-supply" },
+  { label: "Sustainability", href: "/quality-sustainability" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export const legal = [

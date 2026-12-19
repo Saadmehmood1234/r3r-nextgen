@@ -75,7 +75,7 @@ export default function WhoWeWorkWith() {
                 supply capabilities.
               </p>
               <div className="mt-6">
-                <Button href="/global-supply" variant="leaf">
+                <Button href="/manufacturing#global-supply" variant="leaf">
                   Explore Global Supply
                 </Button>
               </div>

@@ -39,25 +39,25 @@ export function ProcessSteps() {
           />
         </Reveal>
 
-        <RevealGroup className="mt-8 grid grid-cols-3 gap-y-6 sm:grid-cols-4 lg:flex lg:items-center lg:justify-between gap-x-4 px-2 sm:gap-x-5 sm:gap-y-10 sm:px-4 lg:gap-x-3 lg:bg-[#F8F3E7] lg:pb-14">
+        <RevealGroup className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 px-2 sm:grid-cols-4 sm:gap-x-5 sm:gap-y-10 sm:px-4 lg:flex lg:items-start lg:justify-between lg:gap-x-3 lg:bg-[#F8F3E7] lg:pb-14">
           {process.map((step, index) => (
-            <RevealItem key={step.title} className="relative h-full min-w-0">
-              <li className="relative flex h-full w-full flex-col items-center gap-3 text-center">
+            <RevealItem key={step.title} className="relative flex h-full min-w-0 items-start justify-center lg:flex-1">
+              <div className="relative flex h-full w-full flex-col items-center gap-3 text-center">
                 <span className="grid size-14 shrink-0 place-items-center rounded-full border-2 border-ember/30 bg-white text-ember shadow-soft sm:size-16 lg:size-20">
-                  <Icon name={step.icon} className="size-8 lg:size-9" />
+                  <Icon name={step.icon} className="size-7 sm:size-8 lg:size-9" />
                 </span>
 
                 <span className="max-w-full text-xs font-semibold leading-snug sm:text-sm">
                   {step.title}
                 </span>
+              </div>
 
-                {index < process.length - 1 && (
-                  <ArrowRight
-                    aria-hidden="true"
-                    className="absolute -right-12 top-8 hidden size-4 text-ember/60 lg:block"
-                  />
-                )}
-              </li>
+              {index < process.length - 1 && (
+                <ArrowRight
+                  aria-hidden="true"
+                  className="mt-8 hidden size-4 shrink-0 text-ember/60 xl:block"
+                />
+              )}
             </RevealItem>
           ))}
         </RevealGroup>

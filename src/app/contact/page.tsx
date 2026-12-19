@@ -56,8 +56,8 @@ export default function ContactPage() {
       className="min-h-screen"
     >
       <div className="container-page w-full section-y">
-        <div className="grid gap-6 lg:grid-cols-[1.05fr_0.85fr_1.2fr] lg:gap-7">
-          <div className="flex flex-col">
+        <div className="grid gap-6 lg:grid-cols-2 xl:grid-cols-[1.05fr_0.85fr_1.2fr] lg:gap-7">
+          <div className="flex min-w-0 flex-col">
             <Reveal y={16}>
               <p className="flex items-center gap-4 text-sm font-medium uppercase tracking-[0.3em] text-leaf-dark">
                 Get in touch
@@ -106,7 +106,7 @@ export default function ContactPage() {
             </Reveal>
           </div>
 
-          <RevealGroup className="flex flex-col gap-4 lg:mt-70">
+          <RevealGroup className="flex min-w-0 flex-col gap-4 xl:mt-70">
             <RevealItem>
               <InfoCard icon="map" title="Registered Office">
                 R-2105, Devinder Vihar, Sector-56, Gurugram, Haryana – 122011,
@@ -149,7 +149,7 @@ export default function ContactPage() {
             </RevealItem>
           </RevealGroup>
 
-          <div className="flex flex-col justify-end lg:pt-72">
+          <div className="flex min-w-0 flex-col justify-end lg:col-span-2 xl:col-span-1 xl:pt-72">
             <Reveal y={24} delay={0.15}>
               <div className="card p-4">
                 <div className="flex flex-wrap sm:flex-row flex-col sm:items-center gap-3 ">

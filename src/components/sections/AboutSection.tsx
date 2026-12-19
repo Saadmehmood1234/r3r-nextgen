@@ -45,7 +45,7 @@ export function AboutSection() {
           <Reveal
             y={24}
             delay={0.12}
-            className="relative isolate flex min-h-100 min-w-0 flex-col justify-center overflow-hidden lg:px-0 px-6 py-6 lg:min-h-0"
+            className="relative isolate flex min-h-100 min-w-0 flex-col justify-center overflow-hidden px-6 py-6 lg:min-h-0 lg:pl-0 lg:pr-8 xl:pr-12"
           >
             <SectionHeading
               title={

@@ -9,12 +9,12 @@ import { markets } from "@/lib/site";
 
 export function GlobalReach() {
   return (
-    <section className="section-y pb-0 lg:py-0">
+    <section id="global-supply" className="section-y scroll-mt-24 pb-0 lg:py-0">
       <BackgroundImage
         src="global2.png"
         alt="Globe with cargo trucks and shipping containers"
         overlay="none"
-        className="hidden min-h-90 lg:block lg:min-h-90 3xl:min-h-140"
+        className="hidden min-h-90 lg:block lg:min-h-90 2xl:min-h-120"
       >
         <div className="container-page w-full">
           <div className="max-w-xl">
@@ -33,7 +33,7 @@ export function GlobalReach() {
             <RevealGroup className="mt-6 flex flex-wrap gap-6">
               {markets.map((market) => (
                 <RevealItem key={market.title}>
-                  <li className="flex w-full max-w-28 flex-col items-center gap-2 text-sm font-semibold">
+                  <div className="flex w-full max-w-28 flex-col items-center gap-2 text-sm font-semibold">
                     <span className="relative grid size-18 shrink-0 place-items-center rounded-full">
                       <Image
                         src={market.image}
@@ -48,7 +48,7 @@ export function GlobalReach() {
                     <span className="w-full text-center text-xs font-extrabold leading-snug">
                       {market.title}
                     </span>
-                  </li>
+                  </div>
                 </RevealItem>
               ))}
             </RevealGroup>

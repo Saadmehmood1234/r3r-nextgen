@@ -27,18 +27,18 @@ export function ManufacturingSection() {
           <Media
             src="home/manufacturing.png"
             alt="Craftsman working in the R3R NextGen workshop"
-            className="aspect-5/3 2xl:hidden block k lg:rounded-r-2xl"
+            className="block aspect-5/3 lg:rounded-r-2xl 2xl:hidden"
           />
           <Media
             src="home/manufacturing1.png"
             alt="Craftsman working in the R3R NextGen workshop"
-            className="aspect-2/1 2xl:block hidden k lg:rounded-r-2xl"
+            className="hidden aspect-2/1 lg:rounded-r-2xl 2xl:block"
           />
         </Reveal>
         <Reveal
           y={24}
           delay={0.12}
-          className="relative isolate flex min-h-100 min-w-0 flex-col justify-center overflow-hidden lg:px-0 px-6 py-6 lg:min-h-0"
+          className="relative isolate flex min-h-100 min-w-0 flex-col justify-center overflow-hidden px-6 py-6 lg:min-h-0 lg:pl-0 lg:pr-8 xl:pr-12"
         >
           <Image
             src="/images/home/manufacturing-right.png"

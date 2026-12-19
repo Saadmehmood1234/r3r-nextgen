@@ -139,7 +139,7 @@ export function Hero({
                       href={secondaryButton.href}
                       variant={secondaryButton.variant ?? "light-outline"}
                       arrow={secondaryButton.arrow ?? false}
-                      className={`hidden lg:block ${secondaryButton.className ?? ""}`}
+                      className={`hidden lg:inline-flex ${secondaryButton.className ?? ""}`}
                     >
                       {secondaryButton.label}
                     </Button>
@@ -148,7 +148,7 @@ export function Hero({
                       href={secondaryButton.href}
                       variant="soft-primary"
                       arrow={secondaryButton.arrow ?? false}
-                      className={`block lg:hidden ${secondaryButton.className ?? ""}`}
+                      className={`inline-flex lg:hidden ${secondaryButton.className ?? ""}`}
                     >
                       {secondaryButton.label}
                     </Button>

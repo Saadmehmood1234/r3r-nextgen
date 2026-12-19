@@ -35,7 +35,7 @@ export function ProductWorld({ showCta = true }: ProductWorldProps) {
           )}
         </div>
 
-        <RevealGroup className="mt-8 grid grid-cols-1 items-stretch gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <RevealGroup className="mt-8 grid grid-cols-1 items-stretch gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
           {products.map((product) => (
             <RevealItem key={product.title}>
               <ProductCard

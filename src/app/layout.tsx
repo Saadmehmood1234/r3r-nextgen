@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     type: "website",
     locale: "en_IN",
-    images: ["/images/hero.jpg"],
+    images: ["/images/home/hero.jpg"],
   },
   twitter: {
     card: "summary_large_image",

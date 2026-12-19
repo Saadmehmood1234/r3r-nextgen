@@ -67,7 +67,7 @@ export default function QualityAndCertificate() {
                 the requirements of global markets.
               </p>
             </div>
-            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
               {certs.map((c) => (
                 <li
                   key={c.name}

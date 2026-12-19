@@ -22,7 +22,7 @@ export function WhyChoose() {
             />
           </Reveal>
 
-          <RevealGroup className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <RevealGroup className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
             {why.map((item) => (
               <RevealItem key={item.title}>
                 <IconTile {...item} className="h-full min-h-25" />
