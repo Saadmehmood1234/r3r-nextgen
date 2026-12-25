@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ArticleView from "@/components/pages/blog/ArticleView";
+import { getCmsApiBaseUrl } from "@/lib/cms";
 
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
@@ -22,7 +23,7 @@ export default async function BlogPreviewPage({
 }: {
   searchParams: Promise<{ token?: string }>;
 }) {
-  const apiUrl = process.env.CMS_API_URL?.trim().replace(/\/+$/, "");
+  const apiUrl = getCmsApiBaseUrl();
   const { token } = await searchParams;
 
   if (!apiUrl || typeof token !== "string" || token.length < 20) {

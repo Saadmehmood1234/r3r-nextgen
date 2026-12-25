@@ -72,26 +72,46 @@ export class CmsError extends Error {
 }
 
 function getCmsConfig(): { apiUrl: string; siteKey: string } | null {
-  const apiUrl = process.env.CMS_API_URL?.trim().replace(/\/+$/, "");
-  const siteKey = process.env.CMS_SITE_KEY?.trim();
-  if (!apiUrl || !siteKey) return null;
+  const rawUrl = process.env.CMS_API_URL?.trim().replace(/\/+$/, "");
+  const envKey = process.env.CMS_SITE_KEY?.trim();
+  if (!rawUrl) return null;
 
   try {
-    const parsed = new URL(apiUrl);
+    const parsed = new URL(rawUrl);
     if (
       !["http:", "https:"].includes(parsed.protocol) ||
       parsed.username ||
       parsed.password ||
       parsed.search ||
-      parsed.hash ||
-      !parsed.pathname.replace(/\/+$/, "").endsWith("/api/v1")
+      parsed.hash
     ) {
       return null;
     }
-    return { apiUrl, siteKey };
+
+    const cleanPath = parsed.pathname.replace(/\/+$/, "");
+
+    // Support both:
+    // 1) https://api.teknovia.in/api/v1  (+ CMS_SITE_KEY)
+    // 2) https://api.teknovia.in/api/v1/public/<siteKey> (copied directly from CMS "API base URL")
+    const publicMatch = cleanPath.match(/^(.*\/api\/v1)\/public\/([^/]+)$/);
+    if (publicMatch) {
+      const apiUrl = `${parsed.origin}${publicMatch[1]}`;
+      const siteKey = envKey || publicMatch[2];
+      return siteKey ? { apiUrl, siteKey } : null;
+    }
+
+    if (cleanPath.endsWith("/api/v1") && envKey) {
+      return { apiUrl: `${parsed.origin}${cleanPath}`, siteKey: envKey };
+    }
+
+    return null;
   } catch {
     return null;
   }
+}
+
+export function getCmsApiBaseUrl(): string | null {
+  return getCmsConfig()?.apiUrl ?? null;
 }
 
 export function isCmsConfigured(): boolean {
