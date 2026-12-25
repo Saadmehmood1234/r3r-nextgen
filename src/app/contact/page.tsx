@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BackgroundImage } from "@/components/ui/BackgroundImage";
+import { site } from "@/lib/site";
 import Icon from "@/components/ui/Icon";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { ContactForm } from "@/components/sections/ContactForm";
@@ -111,8 +112,8 @@ export default function ContactPage() {
           <RevealGroup className="flex min-w-0 flex-col gap-4 xl:mt-70">
             <RevealItem>
               <InfoCard icon="map" title="Registered Office">
-                R-2105, Devinder Vihar, Sector-56, Gurugram, Haryana – 122011,
-                India
+                {process.env.NEXT_PUBLIC_ADDRESS?.trim() ||
+                  "R-2105, Devinder Vihar, Sector-56, Gurugram, Haryana – 122011, India"}
               </InfoCard>
             </RevealItem>
             <RevealItem>
@@ -127,19 +128,19 @@ export default function ContactPage() {
                 className="relative isolate overflow-hidden rounded-2xl border border-white/70 bg-linear-to-br from-white/35 via-white/20 to-leaf-soft/30 p-5 shadow-[0_8px_32px_rgba(23,54,31,0.12)] backdrop-blur-2xl ring-1 ring-white/20 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-2xl before:bg-linear-to-br before:from-white/30 before:via-transparent before:to-white/5">
                 <ContactRow icon="phone" title="Call Us">
                   <a
-                    href="tel:+919712980864"
+                    href={`tel:${site.phone.replace(/\s+/g, "")}`}
                     className="transition-colors hover:text-ember"
                   >
-                    +91 97129 80864
+                    {site.phone}
                   </a>
                 </ContactRow>
 
                 <ContactRow icon="mail" title="Email Us">
                   <a
-                    href="mailto:info@r3rnextgen.com"
+                    href={`mailto:${site.email}`}
                     className="break-all transition-colors hover:text-ember"
                   >
-                    info@r3rnextgen.com
+                    {site.email}
                   </a>
                 </ContactRow>
 

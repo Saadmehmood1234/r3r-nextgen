@@ -83,7 +83,7 @@ export default function RootLayout({
     telephone: site.phone,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Greater Noida",
+      addressLocality: site.address,
       addressCountry: "IN",
     },
   };

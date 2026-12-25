@@ -5,7 +5,7 @@ import { Media } from "../ui/Media";
 import Icon from "../ui/Icon";
 import { Reveal, RevealGroup, RevealItem } from "../ui/Reveal";
 
-import { aboutPills } from "@/lib/site";
+import { aboutPills, site } from "@/lib/site";
 import { SectionHeading } from "../ui/SectionHeading";
 
 export function AboutSection() {
@@ -55,7 +55,7 @@ export function AboutSection() {
               }
               text={
                 <>
-                  <strong>R3R NEXTGEN (OPC) PRIVATE LIMITED</strong> is a
+                  <strong>{site.name}</strong> is a
                   sustainable Indian manufacturer of wooden toys and children’s
                   furniture, focused on creating safe, eco-friendly, innovative,
                   and screen-free products. Our focus on product development,

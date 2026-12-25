@@ -1,13 +1,15 @@
+import { siteEnv } from "./site-env";
+
 export const site = {
-  name: "R3R NextGen (OPC) Pvt. Ltd.",
+  name: siteEnv.companyName,
   short: "R3R NextGen",
   url: "https://www.r3rnextgen.com",
   tagline: "Crafting sustainable play for the next generation.",
   description:
     "R3R NextGen manufactures safe, sustainable wooden toys and children's furniture for families, retailers and institutions in India and across the world.",
-  email: "info@r3rnextgen.com",
-  phone: "+91 97129 80864",
-  address: "Greater Noida, India",
+  email: siteEnv.contactEmail,
+  phone: siteEnv.contactPhone,
+  address: siteEnv.address,
 };
 
 export type NavChild = {

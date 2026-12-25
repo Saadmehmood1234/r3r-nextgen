@@ -130,8 +130,7 @@ export function Footer() {
       <div className="border-t w-full border-white/10 lg:mt-8 mt-4">
         <div className="container-page flex flex-col items-center w-full justify-between gap-3 py-5 text-center text-xs md:flex-row md:text-left">
           <p>
-            © {new Date().getFullYear()} R3R NEXTGEN (OPC) PRIVATE LIMITED. All
-            rights reserved.
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             {legal.map((l) => (

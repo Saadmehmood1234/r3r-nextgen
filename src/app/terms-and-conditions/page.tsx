@@ -35,8 +35,7 @@ const highlights: LegalHighlight[] = [
     title: "Intellectual Property",
     badge: "Protected",
     accent: "leaf",
-    description:
-      "All R3R NextGen brand marks, original product photography, copy, and website assets remain the property of R3R NextGen (OPC) Pvt. Ltd.",
+    description: `All ${site.short} brand marks, original product photography, copy, and website assets remain the property of ${site.name}.`,
     meta: "No unauthorized reproduction",
   },
   {
@@ -45,7 +44,7 @@ const highlights: LegalHighlight[] = [
     accent: "ember",
     description:
       "These terms are governed by the laws of India, with disputes subject to the jurisdiction of competent courts in Uttar Pradesh / NCR.",
-    meta: "Greater Noida, India",
+    meta: site.address,
   },
 ];
 
