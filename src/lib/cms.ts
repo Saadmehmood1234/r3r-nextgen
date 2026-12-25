@@ -71,10 +71,29 @@ export class CmsError extends Error {
   }
 }
 
+const DEFAULT_CMS_API_URL = "https://api.teknovia.in/api/v1";
+
+function stripQuotes(val: string | undefined): string {
+  const s = (val ?? "").trim();
+  if (
+    (s.startsWith('"') && s.endsWith('"')) ||
+    (s.startsWith("'") && s.endsWith("'"))
+  ) {
+    return s.slice(1, -1).trim();
+  }
+  return s;
+}
+
 function getCmsConfig(): { apiUrl: string; siteKey: string } | null {
-  const rawUrl = process.env.CMS_API_URL?.trim().replace(/\/+$/, "");
-  const envKey = process.env.CMS_SITE_KEY?.trim();
-  if (!rawUrl) return null;
+  const envKey = stripQuotes(process.env.CMS_SITE_KEY);
+  const rawUrl = (
+    stripQuotes(process.env.CMS_API_URL) || (envKey ? DEFAULT_CMS_API_URL : "")
+  ).replace(/\/+$/, "");
+
+  if (!rawUrl) {
+    console.error("CMS: CMS_API_URL and CMS_SITE_KEY are not set");
+    return null;
+  }
 
   try {
     const parsed = new URL(rawUrl);
@@ -85,14 +104,13 @@ function getCmsConfig(): { apiUrl: string; siteKey: string } | null {
       parsed.search ||
       parsed.hash
     ) {
+      console.error("CMS: CMS_API_URL has invalid format");
       return null;
     }
 
     const cleanPath = parsed.pathname.replace(/\/+$/, "");
 
-    // Support both:
-    // 1) https://api.teknovia.in/api/v1  (+ CMS_SITE_KEY)
-    // 2) https://api.teknovia.in/api/v1/public/<siteKey> (copied directly from CMS "API base URL")
+    // 1) https://api.teknovia.in/api/v1/public/<siteKey>
     const publicMatch = cleanPath.match(/^(.*\/api\/v1)\/public\/([^/]+)$/);
     if (publicMatch) {
       const apiUrl = `${parsed.origin}${publicMatch[1]}`;
@@ -100,12 +118,30 @@ function getCmsConfig(): { apiUrl: string; siteKey: string } | null {
       return siteKey ? { apiUrl, siteKey } : null;
     }
 
-    if (cleanPath.endsWith("/api/v1") && envKey) {
+    // 2) https://api.teknovia.in/api/v1
+    if (cleanPath.endsWith("/api/v1")) {
+      if (!envKey) {
+        console.error("CMS: CMS_SITE_KEY is not set");
+        return null;
+      }
       return { apiUrl: `${parsed.origin}${cleanPath}`, siteKey: envKey };
     }
 
+    // 3) https://api.teknovia.in (bare origin -> append /api/v1)
+    if (cleanPath === "") {
+      if (!envKey) {
+        console.error("CMS: CMS_SITE_KEY is not set");
+        return null;
+      }
+      return { apiUrl: `${parsed.origin}/api/v1`, siteKey: envKey };
+    }
+
+    console.error(
+      "CMS: CMS_API_URL path must end in /api/v1 or /api/v1/public/<key>",
+    );
     return null;
   } catch {
+    console.error("CMS: CMS_API_URL is not a valid URL");
     return null;
   }
 }
@@ -118,14 +154,20 @@ export function isCmsConfigured(): boolean {
   return getCmsConfig() !== null;
 }
 
-async function request(path: string): Promise<Response | null> {
+async function request(
+  path: string,
+  opts: { manualRedirect?: boolean } = {},
+): Promise<Response | null> {
   const cfg = getCmsConfig();
   if (!cfg) return null;
 
-  return fetch(`${cfg.apiUrl}/public/${cfg.siteKey}${path}`, {
-    redirect: "manual",
-    next: { revalidate: 60, tags: ["cms"] },
-  });
+  return fetch(
+    `${cfg.apiUrl}/public/${encodeURIComponent(cfg.siteKey)}${path}`,
+    {
+      ...(opts.manualRedirect ? { redirect: "manual" as const } : {}),
+      next: { revalidate: 60, tags: ["cms"] },
+    },
+  );
 }
 
 async function fetchData<T>(path: string): Promise<T | null> {
@@ -184,7 +226,7 @@ export async function getPost(
   slug: string,
 ): Promise<{ post: CmsPost } | { redirectTo: string } | null> {
   const path = `/posts/${encodeURIComponent(slug)}`;
-  const res = await request(path);
+  const res = await request(path, { manualRedirect: true });
   if (!res) return null;
   if (res.status === 301) {
     return {

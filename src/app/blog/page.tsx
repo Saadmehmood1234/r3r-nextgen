@@ -39,14 +39,20 @@ export default async function BlogPage({
   const page = parsePage(rawPage);
 
   const [postsData, categories] = await Promise.all([
-    listPosts({ page, limit: 9, category }).catch(() => ({
-      items: [],
-      page: 1,
-      limit: 9,
-      total: 0,
-      totalPages: 1,
-    })),
-    listCategories().catch(() => []),
+    listPosts({ page, limit: 9, category }).catch((err) => {
+      console.error("BlogPage listPosts failed:", err);
+      return {
+        items: [],
+        page: 1,
+        limit: 9,
+        total: 0,
+        totalPages: 1,
+      };
+    }),
+    listCategories().catch((err) => {
+      console.error("BlogPage listCategories failed:", err);
+      return [];
+    }),
   ]);
 
   if (postsData.total > 0 && page > postsData.totalPages) {
