@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none" role="img" aria-label="Thank you envelope and wooden toys illustration">
+  <defs>
+    <linearGradient id="woodLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6DCBA"/>
+      <stop offset="55%" stop-color="#E8BD88"/>
+      <stop offset="100%" stop-color="#D49E62"/>
+    </linearGradient>
+    <linearGradient id="woodMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7B77E"/>
+      <stop offset="100%" stop-color="#C68B4B"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E854B"/>
+      <stop offset="100%" stop-color="#17361F"/>
+    </linearGradient>
+    <linearGradient id="emberGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B2B"/>
+      <stop offset="100%" stop-color="#FC4D02"/>
+    </linearGradient>
+    <linearGradient id="envBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FCEAD6"/>
+      <stop offset="100%" stop-color="#F0CFA9"/>
+    </linearGradient>
+    <linearGradient id="envFlap" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5D7B5"/>
+      <stop offset="100%" stop-color="#E4B580"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#5A3918" flood-opacity="0.13"/>
+    </filter>
+    <filter id="badgeShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#17361F" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Ground shadow & warm organic halo -->
+  <ellipse cx="400" cy="360" rx="300" ry="24" fill="#EBD8BE" opacity="0.55"/>
+  <circle cx="240" cy="150" r="76" fill="#E6F0DF" opacity="0.72"/>
+  <circle cx="565" cy="145" r="70" fill="#FFE8DE" opacity="0.82"/>
+
+  <!-- Botanical leaves -->
+  <g opacity="0.88">
+    <path d="M148 286 C116 250, 120 202, 160 182 C172 222, 166 262, 148 286 Z" fill="#2F6B3A"/>
+    <path d="M148 286 C142 248, 150 214, 160 182" stroke="#E6F0DF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M164 298 C126 288, 102 258, 110 228 C144 238, 162 266, 164 298 Z" fill="#50945C"/>
+
+    <path d="M652 280 C684 246, 680 200, 642 180 C630 218, 634 256, 652 280 Z" fill="#2F6B3A"/>
+    <path d="M652 280 C658 244, 652 212, 642 180" stroke="#E6F0DF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M636 294 C674 284, 696 258, 688 230 C656 238, 638 264, 636 294 Z" fill="#50945C"/>
+  </g>
+
+  <!-- LEFT: Cute Wooden House Block -->
+  <g filter="url(#softShadow)" transform="translate(148, 224)">
+    <path d="M46 0 L92 40 V116 C92 122 87 126 81 126 H11 C5 126 0 122 0 116 V40 L46 0 Z"
+          fill="url(#woodLight)" stroke="#C68B4B" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Windows -->
+    <rect x="22" y="48" width="18" height="18" rx="4" fill="#FDF8F0" stroke="#C68B4B" stroke-width="1.5"/>
+    <rect x="52" y="48" width="18" height="18" rx="4" fill="#FDF8F0" stroke="#C68B4B" stroke-width="1.5"/>
+    <!-- Arched door -->
+    <path d="M35 126 V94 C35 87 40 82 46 82 C52 82 57 87 57 94 V126 Z" fill="#2F6B3A"/>
+  </g>
+
+  <!-- CENTER: Open Craft Envelope with Letter & Checkmark Seal -->
+  <g filter="url(#softShadow)" transform="translate(260, 102)">
+    <!-- Back envelope interior -->
+    <path d="M12 88 L140 8 L268 88 V224 C268 238 256 248 242 248 H38 C24 248 12 238 12 224 V88 Z"
+          fill="url(#envFlap)" stroke="#C98E52" stroke-width="1.5" stroke-linejoin="round"/>
+
+    <!-- Rising crisp white letter card -->
+    <rect x="38" y="28" width="204" height="164" rx="18" fill="#FFFFFF" stroke="#17361F" stroke-opacity="0.10" stroke-width="1.5"/>
+    <!-- Letter decorative lines -->
+    <rect x="66" y="106" width="148" height="8" rx="4" fill="#E6F0DF"/>
+    <rect x="84" y="124" width="112" height="7" rx="3.5" fill="#F6EFE2"/>
+    <rect x="102" y="140" width="76" height="7" rx="3.5" fill="#FFE8DE"/>
+
+    <!-- Green Checkmark Seal Circle -->
+    <g filter="url(#badgeShadow)">
+      <circle cx="140" cy="64" r="32" fill="url(#leafGrad)" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M126 64 L136 74 L156 54" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Front envelope folds -->
+    <path d="M12 88 L140 176 L268 88 V224 C268 238 256 248 242 248 H38 C24 248 12 238 12 224 V88 Z"
+          fill="url(#envBody)" stroke="#C98E52" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Bottom triangle fold -->
+    <path d="M22 242 L140 164 L258 242" stroke="#D49E62" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
+    <!-- Orange wax seal dot at fold center -->
+    <circle cx="140" cy="176" r="11" fill="url(#emberGrad)" stroke="#FFFFFF" stroke-width="2.5"/>
+  </g>
+
+  <!-- RIGHT: Small Stacked Wooden Cubes -->
+  <g filter="url(#softShadow)" transform="translate(560, 242)">
+    <!-- Bottom left cube -->
+    <rect x="0" y="54" width="54" height="54" rx="12" fill="url(#woodLight)" stroke="#C68B4B" stroke-width="1.5"/>
+    <circle cx="27" cy="81" r="10" fill="#FC4D02" opacity="0.85"/>
+    <!-- Bottom right cube -->
+    <rect x="58" y="54" width="54" height="54" rx="12" fill="url(#woodMid)" stroke="#B97B3E" stroke-width="1.5"/>
+    <rect x="75" y="71" width="20" height="20" rx="5" fill="#E6F0DF"/>
+    <!-- Top center cube -->
+    <rect x="29" y="2" width="54" height="54" rx="12" fill="url(#emberGrad)"/>
+    <circle cx="56" cy="29" r="9" fill="#FFF7EC" opacity="0.9"/>
+  </g>
+
+  <!-- Celebratory warm sparkles -->
+  <circle cx="236" cy="106" r="5.5" fill="#FC4D02" opacity="0.78"/>
+  <circle cx="566" cy="100" r="6" fill="#2F6B3A" opacity="0.65"/>
+  <circle cx="590" cy="126" r="3.5" fill="#FC4D02" opacity="0.55"/>
+  <circle cx="216" cy="134" r="3.5" fill="#2F6B3A" opacity="0.5"/>
+  <!-- Little 4-point stars -->
+  <path d="M312 68 L315 76 L323 79 L315 82 L312 90 L309 82 L301 79 L309 76 Z" fill="#FC4D02" opacity="0.8"/>
+  <path d="M494 64 L496.5 70.5 L503 73 L496.5 75.5 L494 82 L491.5 75.5 L485 73 L491.5 70.5 Z" fill="#2F6B3A" opacity="0.7"/>
+</svg>

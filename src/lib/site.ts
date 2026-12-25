@@ -59,6 +59,7 @@ export const nav: NavItem[] = [
 
 export const legal = [
   { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Cookie Policy", href: "/cookie-policy" },
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
   { label: "Disclaimer", href: "/disclaimer" },
 ];

@@ -8,9 +8,9 @@ import { oem } from "@/lib/site";
 
 export function OemSection() {
   return (
-    <section className="section-y overflow-hidden bg-red-soft lg:pr-0">
-      <div className="container-page lg:mr-0 lg:max-w-none lg:pl-[max(2rem,calc((100vw-86rem)/2))] lg:pr-0">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.6fr_1.4fr] xl:grid-cols-[2.3fr_0.7fr]">
+    <section className="section-y overflow-hidden bg-red-soft">
+      <div className="container-page">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.6fr_1.4fr] xl:grid-cols-[2.1fr_0.9fr]">
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
             <div className="min-w-0">
               <Reveal y={24}>
@@ -44,8 +44,8 @@ export function OemSection() {
             <Media
               src="oem.png"
               alt="Wooden toys ready for private label branding"
-              sizes="(max-width: 1023px) 100vw, 40vw"
-              className="aspect-4/3 rounded-2xl sm:rounded-3xl lg:aspect-5/4 lg:rounded-r-none lg:rounded-l-xl"
+              sizes="(max-width: 1023px) 100vw, (max-width: 1440px) 40vw, 520px"
+              className="aspect-4/3 rounded-2xl sm:rounded-3xl lg:aspect-5/4"
             />
           </Reveal>
         </div>

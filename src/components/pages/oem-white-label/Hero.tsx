@@ -6,15 +6,18 @@ import { heroFeatures } from "@/lib/data/oem-white-label-data";
 
 export default function OemHero() {
   return (
-    <BackgroundImage
-      src="oem-white-label/hero1.png"
-      mobileSrc="oem-white-label/mobile-hero.png"
-      alt="Wooden toys and children's furniture beside a branded packaging box"
-      overlay="light"
-      mobileOverlay="light"
-      priority
-      className="min-h-136 lg:min-h-144"
-    >
+    <section className="overflow-hidden bg-[#f5efe6]">
+      <div className="relative mx-auto max-w-[90rem]">
+        <BackgroundImage
+          src="oem-white-label/hero1.png"
+          mobileSrc="oem-white-label/mobile-hero.png"
+          alt="Wooden toys and children's furniture beside a branded packaging box"
+          overlay="light"
+          mobileOverlay="light"
+          priority
+          sizes="(max-width: 767px) 0px, (max-width: 1440px) 100vw, 1440px"
+          className="min-h-136 lg:min-h-144"
+        >
       <div className="container-page">
         <div className="max-w-xl">
           <Reveal y={16}>
@@ -66,7 +69,17 @@ export default function OemHero() {
             </div>
           </Reveal>
         </div>
+        </div>
+      </BackgroundImage>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-16 bg-linear-to-r from-[#f5efe6] to-transparent 2xl:block"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-16 bg-linear-to-l from-[#f5efe6] to-transparent 2xl:block"
+      />
       </div>
-    </BackgroundImage>
+    </section>
   );
 }

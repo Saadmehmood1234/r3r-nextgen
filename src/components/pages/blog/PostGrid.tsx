@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import Icon from "@/components/ui/Icon";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import type { CmsPostPage } from "@/lib/cms";
 import PostCard from "./PostCard";
@@ -20,31 +20,24 @@ function pageHref(page: number, category?: string) {
 export default function PostGrid({ data, activeCategory }: PostGridProps) {
   if (data.items.length === 0) {
     return (
-      <section className="section-y bg-cream">
-        <div className="container-page">
+      <section className="overflow-hidden bg-cream">
+        <div className="container-page flex flex-col items-center justify-center py-12 text-center sm:py-16">
           <Reveal y={16}>
-            <div className="card mx-auto max-w-xl border border-leaf-dark/10 bg-sand/40 p-8 text-center md:p-12">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-leaf-soft text-leaf">
-                <Icon name="leaf" className="h-7 w-7" />
-              </span>
-              <h2 className="mt-4 text-2xl font-extrabold text-leaf-dark">
-                Articles Coming Soon
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                We&apos;re preparing stories on sustainable wooden toys,
-                children&apos;s furniture, and responsible manufacturing. Check
-                back soon or get in touch with our team.
-              </p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
-                {activeCategory && (
-                  <Link href="/blog" className="btn-leaf-outline">
-                    View All Articles
-                  </Link>
-                )}
-                <Link href="/contact" className="btn-primary">
-                  Contact Us
-                </Link>
-              </div>
+            <h2 className="text-3xl font-extrabold tracking-tight text-leaf-dark sm:text-4xl">
+              Articles <span className="text-ember">Coming Soon</span>
+            </h2>
+          </Reveal>
+
+          <Reveal y={20} delay={0.08} className="mt-6 w-full max-w-2xl">
+            <div className="relative mx-auto aspect-[800/420] w-full">
+              <Image
+                src="/images/blog-empty.svg"
+                alt="Open craft journal with wooden toys"
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 672px"
+                className="object-contain"
+              />
             </div>
           </Reveal>
         </div>

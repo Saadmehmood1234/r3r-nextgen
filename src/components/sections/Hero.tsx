@@ -94,9 +94,10 @@ export function Hero({
   const secondaryButton = buttons.secondary;
 
   return (
-    <section className="bg-cream">
-      <BackgroundImage {...heroImage}>
-        <div className="container-page w-full">
+    <section className="overflow-hidden bg-cream">
+      <div className="relative mx-auto max-w-[90rem]">
+        <BackgroundImage {...heroImage}>
+          <div className="container-page w-full">
           <div className="max-w-xl">
             {eyebrow && (
               <Reveal y={18} delay={0.02}>
@@ -157,8 +158,17 @@ export function Hero({
               </div>
             </Reveal>
           </div>
-        </div>
-      </BackgroundImage>
+          </div>
+        </BackgroundImage>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-16 bg-linear-to-r from-cream to-transparent 2xl:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-16 bg-linear-to-l from-cream to-transparent 2xl:block"
+        />
+      </div>
 
       {showFeatures && features.length > 0 && (
         <RevealGroup

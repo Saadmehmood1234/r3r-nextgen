@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none" role="img" aria-label="Wooden blocks tumbling illustration for unexpected error">
+  <defs>
+    <linearGradient id="woodLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6DCBA"/>
+      <stop offset="55%" stop-color="#E8BD88"/>
+      <stop offset="100%" stop-color="#D49E62"/>
+    </linearGradient>
+    <linearGradient id="woodMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7B77E"/>
+      <stop offset="100%" stop-color="#C68B4B"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E854B"/>
+      <stop offset="100%" stop-color="#17361F"/>
+    </linearGradient>
+    <linearGradient id="emberGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B2B"/>
+      <stop offset="100%" stop-color="#FC4D02"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#5A3918" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+
+  <!-- Ground shadow & soft organic halo -->
+  <ellipse cx="400" cy="360" rx="300" ry="24" fill="#EBD8BE" opacity="0.55"/>
+  <circle cx="248" cy="154" r="76" fill="#E6F0DF" opacity="0.72"/>
+  <circle cx="556" cy="144" r="72" fill="#FFE8DE" opacity="0.82"/>
+
+  <!-- Botanical leaves -->
+  <g opacity="0.88">
+    <path d="M144 286 C112 250, 116 202, 156 182 C168 222, 162 262, 144 286 Z" fill="#2F6B3A"/>
+    <path d="M144 286 C138 248, 146 214, 156 182" stroke="#E6F0DF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M160 298 C122 288, 98 258, 106 228 C140 238, 158 266, 160 298 Z" fill="#50945C"/>
+
+    <path d="M656 280 C688 246, 684 200, 646 180 C634 218, 638 256, 656 280 Z" fill="#2F6B3A"/>
+    <path d="M656 280 C662 244, 656 212, 646 180" stroke="#E6F0DF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M640 294 C678 284, 700 258, 692 230 C660 238, 642 264, 640 294 Z" fill="#50945C"/>
+  </g>
+
+  <!-- CENTER: Wobbly / Tumbled Wooden Block Tower -->
+  <g filter="url(#softShadow)">
+    <!-- Base wide natural wood beam -->
+    <rect x="242" y="302" width="236" height="44" rx="14" fill="url(#woodLight)" stroke="#C68B4B" stroke-width="1.5"/>
+    <circle cx="274" cy="324" r="6" fill="#2F6B3A" opacity="0.4"/>
+    <circle cx="446" cy="324" r="6" fill="#FC4D02" opacity="0.4"/>
+
+    <!-- Second layer left block (Leaf Green) -->
+    <rect x="256" y="232" width="96" height="68" rx="14" fill="url(#leafGrad)"/>
+    <circle cx="304" cy="266" r="14" fill="#E6F0DF" opacity="0.28"/>
+
+    <!-- Second layer right block (Natural Wood, slightly tilted) -->
+    <g transform="translate(362, 224) rotate(6)">
+      <rect x="0" y="0" width="102" height="72" rx="14" fill="url(#woodMid)" stroke="#B97B3E" stroke-width="1.5"/>
+      <rect x="26" y="20" width="50" height="32" rx="8" fill="#FDF8F0" opacity="0.85"/>
+    </g>
+
+    <!-- Third layer tilting orange block with exclamation icon -->
+    <g transform="translate(292, 134) rotate(-10)">
+      <rect x="0" y="0" width="112" height="94" rx="18" fill="url(#emberGrad)"/>
+      <circle cx="56" cy="47" r="24" fill="#FFFFFF" opacity="0.95"/>
+      <rect x="52" y="32" width="8" height="19" rx="4" fill="#FC4D02"/>
+      <circle cx="56" cy="58.5" r="4.2" fill="#FC4D02"/>
+    </g>
+
+    <!-- Tumbled wooden triangle roof block resting on right -->
+    <g transform="translate(496, 266) rotate(14)">
+      <path d="M52 0 L104 74 C107 79 103 86 96 86 H8 C1 86 -3 79 0 74 L52 0 Z"
+            fill="url(#woodLight)" stroke="#C68B4B" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="52" cy="56" r="10" fill="#2F6B3A" opacity="0.85"/>
+    </g>
+
+    <!-- Rolled wooden cylinder/ball on far left -->
+    <g transform="translate(174, 294)">
+      <circle cx="26" cy="26" r="26" fill="url(#emberGrad)"/>
+      <circle cx="26" cy="26" r="10" fill="url(#woodLight)"/>
+    </g>
+  </g>
+
+  <!-- Motion / wobble lines around tilting block -->
+  <path d="M256 144 C250 156, 250 170, 256 182" stroke="#FC4D02" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <path d="M242 152 C238 160, 238 168, 242 176" stroke="#FC4D02" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+  <path d="M446 130 C456 138, 462 150, 464 162" stroke="#2F6B3A" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- Subtle sparkles -->
+  <circle cx="486" cy="112" r="5.5" fill="#FC4D02" opacity="0.7"/>
+  <circle cx="222" cy="112" r="5" fill="#2F6B3A" opacity="0.6"/>
+  <circle cx="520" cy="144" r="3.5" fill="#2F6B3A" opacity="0.45"/>
+</svg>

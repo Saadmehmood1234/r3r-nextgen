@@ -4,14 +4,15 @@ import { Reveal } from "../ui/Reveal";
 
 export function CtaBanner() {
   return (
-    <section className="text-white">
-      <BackgroundImage
-        src="cta3.png"
-        alt="Child playing with a wooden aeroplane"
-        overlay="dark"
-        sizes="100vw"
-        className="hidden min-h-100 items-center justify-center lg:flex 2xl:min-h-100"
-      >
+    <section className="overflow-hidden bg-leaf-dark text-white">
+      <div className="relative mx-auto hidden max-w-[90rem] lg:block">
+        <BackgroundImage
+          src="cta3.png"
+          alt="Child playing with a wooden aeroplane"
+          overlay="dark"
+          sizes="(max-width: 1440px) 100vw, 1440px"
+          className="flex min-h-100 items-center justify-center 2xl:min-h-100"
+        >
         <div className="w-full max-w-xl lg:ml-[40%]">
           <Reveal y={24}>
             <h2 className="text-3xl font-extrabold md:text-4xl">
@@ -34,8 +35,17 @@ export function CtaBanner() {
               </Button>
             </div>
           </Reveal>
+            </div>
+          </BackgroundImage>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-16 bg-linear-to-r from-leaf-dark to-transparent 2xl:block"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-16 bg-linear-to-l from-leaf-dark to-transparent 2xl:block"
+          />
         </div>
-      </BackgroundImage>
       <BackgroundImage
         src="cta-mobile.png"
         alt="Child playing with a wooden aeroplane"

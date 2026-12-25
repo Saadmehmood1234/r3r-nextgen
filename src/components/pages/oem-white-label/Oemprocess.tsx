@@ -32,25 +32,32 @@ export default function OemProcess({
             aria-hidden
             className="absolute left-[7%] right-[7%] top-4 hidden h-px bg-leaf-dark/20 lg:block"
           />
-          {processSteps.map((s, i) => (
-            <RevealItem
-              key={s.title}
-              className="relative flex flex-col items-center text-center"
-            >
-              <span className="relative z-10 grid h-8 w-8 place-items-center rounded-full bg-ember-dark text-xs font-extrabold text-white">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="mt-4 text-ember-dark">
-                <Icon name={s.icon} className="h-9 w-9" strokeWidth={1.4} />
-              </span>
-              <h3 className="mt-3 text-sm font-extrabold leading-tight text-ink">
-                {s.title}
-              </h3>
-              <p className="mt-1.5 max-w-44 text-xs leading-relaxed text-muted">
-                {s.text}
-              </p>
-            </RevealItem>
-          ))}
+          {processSteps.map((s, i) => {
+            const isLeaf = i % 2 === 0;
+            return (
+              <RevealItem
+                key={s.title}
+                className="relative flex flex-col items-center text-center"
+              >
+                <span
+                  className={`relative z-10 grid h-8 w-8 place-items-center rounded-full text-xs font-extrabold text-white ${
+                    isLeaf ? "bg-leaf-dark" : "bg-ember"
+                  }`}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className={`mt-4 ${isLeaf ? "text-leaf" : "text-ember"}`}>
+                  <Icon name={s.icon} className="h-9 w-9" strokeWidth={1.4} />
+                </span>
+                <h3 className="mt-3 text-sm font-extrabold leading-tight text-ink">
+                  {s.title}
+                </h3>
+                <p className="mt-1.5 max-w-44 text-xs leading-relaxed text-muted">
+                  {s.text}
+                </p>
+              </RevealItem>
+            );
+          })}
         </RevealGroup>
       </div>
     </section>

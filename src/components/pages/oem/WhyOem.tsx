@@ -5,7 +5,7 @@ import { whyChooseOem } from "@/lib/data/oem-data";
 
 export default function WhyOem() {
   return (
-    <section className="section-y bg-leaf-soft/60">
+    <section className="section-y bg-white">
       <div className="container-page">
         <Reveal y={16}>
           <SectionHeading
@@ -24,15 +24,13 @@ export default function WhyOem() {
             const isEmber = item.accent === "ember";
             return (
               <RevealItem key={item.title} className="h-full">
-                <div className="card flex h-full flex-col items-center justify-center p-5 text-center">
-                  <span
-                    className={`grid h-12 w-12 place-items-center rounded-full ${
-                      isEmber
-                        ? "bg-ember-soft text-ember"
-                        : "bg-leaf-soft text-leaf"
-                    }`}
-                  >
-                    <Icon name={item.icon} className="h-6 w-6" />
+                <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-leaf-dark/10 bg-[#fdfbf7] px-4 py-6 text-center shadow-soft">
+                  <span className={isEmber ? "text-ember" : "text-leaf"}>
+                    <Icon
+                      name={item.icon}
+                      className="size-9"
+                      strokeWidth={1.6}
+                    />
                   </span>
                   <p className="mt-3 text-sm font-extrabold leading-snug text-leaf-dark">
                     {item.title}

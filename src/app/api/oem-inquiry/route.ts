@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import {
+  THANK_YOU_COOKIE,
+  THANK_YOU_COOKIE_OPTIONS,
+} from "@/lib/thank-you-cookie";
 
 export const runtime = "nodejs";
 
@@ -140,7 +144,13 @@ export async function POST(req: Request) {
       attachments,
     });
 
-    return NextResponse.json({ ok: true });
+    const res = NextResponse.json({ ok: true });
+    res.cookies.set(
+      THANK_YOU_COOKIE,
+      "manufacturing",
+      THANK_YOU_COOKIE_OPTIONS,
+    );
+    return res;
   } catch (err) {
     console.error("OEM inquiry: sendMail failed", err);
     return NextResponse.json(

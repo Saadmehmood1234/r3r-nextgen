@@ -10,8 +10,8 @@ import { mfgPoints } from "@/lib/site";
 
 export function ManufacturingSection() {
   return (
-    <section className="overflow-hidden">
-      <div className="grid grid-cols-1 items-stretch lg:gap-8 lg:grid-cols-2 ">
+    <section className="overflow-hidden bg-cream">
+      <div className="mx-auto grid max-w-[90rem] grid-cols-1 items-stretch lg:grid-cols-2 lg:gap-8">
         <Reveal x={-28} y={0} className="min-w-0">
           {/* <Media
             src="home/manufacturing.png"

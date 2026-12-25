@@ -10,8 +10,8 @@ import { SectionHeading } from "../ui/SectionHeading";
 
 export function AboutSection() {
   return (
-    <section className="bg-[#F8F3E9]">
-      <div className="grid grid-cols-1 items-stretch lg:gap-8 lg:grid-cols-2 ">
+    <section className="overflow-hidden bg-[#F8F3E9]">
+      <div className="mx-auto grid max-w-[90rem] grid-cols-1 items-stretch lg:grid-cols-2 lg:gap-8">
         <Reveal x={-32} y={0} className="min-w-0">
           {/* <Media
             src="home/about2.png"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import Icon from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -91,6 +92,7 @@ function Select({
 }
 
 export default function InquiryForm() {
+  const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
@@ -132,6 +134,7 @@ export default function InquiryForm() {
       form.reset();
       if (fileRef.current) fileRef.current.value = "";
       setFileName(null);
+      router.push("/thank-you");
     } catch {
       setErrorMsg("Something went wrong. Please try again or email us directly.");
       setStatus("error");

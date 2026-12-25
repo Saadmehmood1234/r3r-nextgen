@@ -24,7 +24,7 @@ export default function WhyPartnerOem() {
         <RevealGroup className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
           {partnerPoints.map((p) => (
             <RevealItem key={p.title} className="h-full">
-              <div className="card h-full border border-leaf-dark/5 p-5 text-center">
+              <div className="bg-[#FFFFFF] rounded-2xl h-full border border-leaf-dark/5 p-5 text-center">
                 <div className="mx-auto flex h-18 w-18 items-center justify-center overflow-hidden rounded-full">
                   <Image
                     src={p.image}

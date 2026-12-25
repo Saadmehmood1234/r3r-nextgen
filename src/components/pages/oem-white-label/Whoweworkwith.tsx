@@ -7,9 +7,9 @@ import { audiences } from "@/lib/data/oem-white-label-data";
 
 export default function WhoWeWorkWith() {
   return (
-    <section className="bg-cream">
-      <div className="grid lg:grid-cols-[1.35fr_1fr]">
-        <div className="section-y px-5 sm:px-8 lg:pl-[max(2rem,calc((100vw-90rem)/2+2rem))] lg:pr-10">
+    <section className="overflow-hidden bg-cream">
+      <div className="mx-auto grid max-w-360 lg:grid-cols-[1.3fr_1fr]">
+        <div className="section-y px-5 sm:px-8 lg:pr-10">
           <Reveal y={16}>
             <SectionHeading
               eyebrow="Our Partners"
@@ -28,8 +28,8 @@ export default function WhoWeWorkWith() {
                 key={a.title}
                 className={`h-full ${i === audiences.length - 1 ? "max-sm:col-span-2" : ""}`}
               >
-                <div className="card h-full border border-leaf-dark/5 p-4 text-center">
-                  <span className="text-ember">
+                <div className="rounded-2xl shadow-sm bg-white/50 h-full border border-leaf-dark/5 p-4 text-center">
+                  <span className={i % 2 === 0 ? "text-ember" : "text-leaf"}>
                     <Icon
                       name={a.icon}
                       className="mx-auto h-8 w-8"
@@ -53,14 +53,19 @@ export default function WhoWeWorkWith() {
             src="/images/oem-white-label/global-supply.png"
             alt="Container ship at a port at sunset"
             fill
-            sizes="(max-width: 1023px) 100vw, 40vw"
+            sizes="(max-width: 1023px) 100vw, (max-width: 1440px) 44vw, 630px"
             className="-z-20 object-cover object-right"
           />
           <div
-            aria-hidden
-            className="absolute inset-0 -z-10 bg-linear-to-r from-cream/80 via-cream"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-cream via-cream/85 via-45% to-transparent"
           />
-          <div className="px-5 py-10 sm:px-8 lg:pl-10 lg:pr-4">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-12 bg-linear-to-l from-cream to-transparent 2xl:block"
+          />
+
+          <div className="px-5 py-10 sm:px-8 lg:pl-10 lg:pr-6">
             <Reveal y={20}>
               <h2 className="text-3xl font-extrabold leading-tight text-leaf-dark md:text-4xl">
                 Manufactured in India.{" "}
@@ -68,7 +73,7 @@ export default function WhoWeWorkWith() {
                   Built for Global Markets.
                 </span>
               </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-black">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/90">
                 R3R NextGen supports businesses looking for a reliable
                 manufacturing partner for domestic and international markets,
                 with coordinated production, quality control, packaging and

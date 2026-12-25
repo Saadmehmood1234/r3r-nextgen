@@ -1,7 +1,12 @@
 "use server";
 
+import { cookies } from "next/headers";
 import nodemailer from "nodemailer";
 import { INQUIRY_TYPES, type ContactState } from "@/lib/contact-schema";
+import {
+  THANK_YOU_COOKIE,
+  THANK_YOU_COOKIE_OPTIONS,
+} from "@/lib/thank-you-cookie";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+\d][\d\s\-().]{6,19}$/;
@@ -114,6 +119,9 @@ export async function sendContactMessage(
           <p style="white-space:pre-wrap;line-height:1.6;background:#fdf8f0;padding:14px;border-radius:8px">${escapeHtml(values.message)}</p>
         </div>`,
     });
+
+    const cookieStore = await cookies();
+    cookieStore.set(THANK_YOU_COOKIE, "contact", THANK_YOU_COOKIE_OPTIONS);
 
     return {
       status: "success",

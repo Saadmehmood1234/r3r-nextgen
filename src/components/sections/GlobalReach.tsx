@@ -9,13 +9,17 @@ import { markets } from "@/lib/site";
 
 export function GlobalReach() {
   return (
-    <section id="global-supply" className="section-y scroll-mt-24 pb-0 lg:py-0">
-      <BackgroundImage
-        src="global2.png"
-        alt="Globe with cargo trucks and shipping containers"
-        overlay="none"
-        className="hidden min-h-90 lg:block lg:min-h-90 2xl:min-h-120"
-      >
+    <section
+      id="global-supply"
+      className="section-y scroll-mt-24 overflow-hidden bg-[#faf6ef] pb-0 lg:py-0"
+    >
+      <div className="relative mx-auto hidden max-w-[90rem] lg:block">
+        <BackgroundImage
+          src="global2.png"
+          alt="Globe with cargo trucks and shipping containers"
+          overlay="none"
+          className="min-h-90 lg:min-h-90 2xl:min-h-112"
+        >
         <div className="container-page w-full">
           <div className="max-w-xl">
             <Reveal y={24}>
@@ -52,9 +56,18 @@ export function GlobalReach() {
                 </RevealItem>
               ))}
             </RevealGroup>
+            </div>
           </div>
-        </div>
-      </BackgroundImage>
+        </BackgroundImage>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-16 bg-linear-to-r from-[#faf6ef] to-transparent 2xl:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-16 bg-linear-to-l from-[#faf6ef] to-transparent 2xl:block"
+        />
+      </div>
       <div className="container-page w-full lg:hidden">
         <div className="w-full max-w-xl">
           <Reveal y={24}>

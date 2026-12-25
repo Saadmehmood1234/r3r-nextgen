@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none" role="img" aria-label="Open journal with wooden toys and botanical leaves">
+  <defs>
+    <linearGradient id="woodLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6DCBA"/>
+      <stop offset="55%" stop-color="#E8BD88"/>
+      <stop offset="100%" stop-color="#D49E62"/>
+    </linearGradient>
+    <linearGradient id="woodMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7B77E"/>
+      <stop offset="100%" stop-color="#C68B4B"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E854B"/>
+      <stop offset="100%" stop-color="#17361F"/>
+    </linearGradient>
+    <linearGradient id="emberGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B2B"/>
+      <stop offset="100%" stop-color="#FC4D02"/>
+    </linearGradient>
+    <linearGradient id="pageGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FDF8F0"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#5A3918" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+
+  <!-- Ambient ground shadow & organic halo -->
+  <ellipse cx="400" cy="360" rx="305" ry="24" fill="#EBD8BE" opacity="0.55"/>
+  <circle cx="240" cy="148" r="78" fill="#E6F0DF" opacity="0.72"/>
+  <circle cx="566" cy="142" r="68" fill="#FFE8DE" opacity="0.82"/>
+
+  <!-- Botanical leaves -->
+  <g opacity="0.88">
+    <path d="M138 286 C106 250, 110 202, 150 182 C162 222, 156 262, 138 286 Z" fill="#2F6B3A"/>
+    <path d="M138 286 C132 248, 140 214, 150 182" stroke="#E6F0DF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M154 298 C116 288, 92 258, 100 228 C134 238, 152 266, 154 298 Z" fill="#50945C"/>
+
+    <path d="M662 280 C694 246, 690 200, 652 180 C640 218, 644 256, 662 280 Z" fill="#2F6B3A"/>
+    <path d="M662 280 C668 244, 662 212, 652 180" stroke="#E6F0DF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M646 294 C684 284, 706 258, 698 230 C666 238, 648 264, 646 294 Z" fill="#50945C"/>
+  </g>
+
+  <!-- CENTER: Open Craft Storybook / Journal -->
+  <g filter="url(#softShadow)" transform="translate(216, 118)">
+    <!-- Outer green hard cover -->
+    <rect x="0" y="18" width="368" height="218" rx="22" fill="url(#leafGrad)"/>
+    <!-- Left page -->
+    <path d="M16 14 C16 6 24 0 32 0 H174 C180 0 184 5 184 12 V220 C184 214 178 210 170 210 H28 C21 210 16 205 16 198 V14 Z"
+          fill="url(#pageGrad)" stroke="#E5D5BE" stroke-width="1.5"/>
+    <!-- Right page -->
+    <path d="M352 14 C352 6 344 0 336 0 H194 C188 0 184 5 184 12 V220 C184 214 190 210 198 210 H340 C347 210 352 205 352 198 V14 Z"
+          fill="url(#pageGrad)" stroke="#E5D5BE" stroke-width="1.5"/>
+    <!-- Center spine shadow -->
+    <line x1="184" y1="8" x2="184" y2="216" stroke="#D4BFA2" stroke-width="2"/>
+
+    <!-- Left page content: little illustration box + lines -->
+    <rect x="38" y="28" width="124" height="68" rx="12" fill="#F9ECE2"/>
+    <!-- Mini wooden rainbow arch inside left page -->
+    <path d="M66 80 A34 34 0 0 1 134 80" stroke="#FC4D02" stroke-width="8" stroke-linecap="round"/>
+    <path d="M77 80 A23 23 0 0 1 123 80" stroke="#F0B429" stroke-width="8" stroke-linecap="round"/>
+    <path d="M88 80 A12 12 0 0 1 112 80" stroke="#2F6B3A" stroke-width="8" stroke-linecap="round"/>
+
+    <rect x="38" y="114" width="106" height="8" rx="4" fill="#17361F" opacity="0.75"/>
+    <rect x="38" y="132" width="124" height="6" rx="3" fill="#E6D8C5"/>
+    <rect x="38" y="146" width="112" height="6" rx="3" fill="#E6D8C5"/>
+    <rect x="38" y="160" width="88" height="6" rx="3" fill="#E6D8C5"/>
+
+    <!-- Right page content: fresh story lines -->
+    <rect x="206" y="30" width="84" height="9" rx="4.5" fill="#FC4D02" opacity="0.85"/>
+    <rect x="206" y="52" width="124" height="7" rx="3.5" fill="#17361F" opacity="0.7"/>
+    <rect x="206" y="70" width="124" height="6" rx="3" fill="#E6D8C5"/>
+    <rect x="206" y="84" width="114" height="6" rx="3" fill="#E6D8C5"/>
+    <rect x="206" y="98" width="120" height="6" rx="3" fill="#E6D8C5"/>
+    <rect x="206" y="122" width="124" height="6" rx="3" fill="#E6D8C5"/>
+    <rect x="206" y="136" width="102" height="6" rx="3" fill="#E6D8C5"/>
+    <rect x="206" y="150" width="76" height="6" rx="3" fill="#E6D8C5"/>
+
+    <!-- Orange bookmark ribbon hanging at top-right -->
+    <path d="M294 -8 H318 V44 L306 34 L294 44 Z" fill="url(#emberGrad)"/>
+  </g>
+
+  <!-- Floating Wooden Pencil (Top-Right) -->
+  <g filter="url(#softShadow)" transform="translate(534, 146) rotate(32)">
+    <rect x="0" y="0" width="128" height="22" rx="6" fill="url(#emberGrad)"/>
+    <rect x="0" y="0" width="20" height="22" rx="6" fill="#F9ECE2"/>
+    <rect x="16" y="0" width="8" height="22" fill="#D49E62"/>
+    <path d="M128 0 L156 11 L128 22 Z" fill="url(#woodLight)"/>
+    <path d="M146 7 L156 11 L146 15 Z" fill="#17361F"/>
+  </g>
+
+  <!-- Little Wooden Block (Bottom-Left) -->
+  <g filter="url(#softShadow)" transform="translate(154, 276)">
+    <rect x="0" y="0" width="56" height="56" rx="12" fill="url(#woodLight)" stroke="#C68B4B" stroke-width="1.5"/>
+    <circle cx="28" cy="28" r="11" fill="#2F6B3A"/>
+  </g>
+
+  <!-- Subtle sparkles -->
+  <circle cx="222" cy="100" r="5" fill="#FC4D02" opacity="0.72"/>
+  <circle cx="578" cy="96" r="6" fill="#2F6B3A" opacity="0.62"/>
+  <circle cx="602" cy="120" r="3.5" fill="#FC4D02" opacity="0.55"/>
+</svg>

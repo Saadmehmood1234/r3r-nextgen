@@ -8,7 +8,7 @@ import { quality } from "@/lib/site";
 export function QualitySection() {
   return (
     <section className="overflow-hidden bg-leaf-soft">
-      <div className="grid items-center lg:grid-cols-[1fr_1.6fr]">
+      <div className="mx-auto grid max-w-[90rem] items-center lg:grid-cols-[1fr_1.6fr]">
         <Reveal x={-28} y={0} className="h-full min-w-0">
           <Media
             src="home/sustainability.jpg"

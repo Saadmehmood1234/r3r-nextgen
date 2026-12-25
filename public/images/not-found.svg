@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none" role="img" aria-label="Wooden toy puzzle with a missing piece">
+  <defs>
+    <!-- Warm wood gradients -->
+    <linearGradient id="woodLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6DCBA"/>
+      <stop offset="55%" stop-color="#E8BD88"/>
+      <stop offset="100%" stop-color="#D49E62"/>
+    </linearGradient>
+    <linearGradient id="woodMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E7B77E"/>
+      <stop offset="100%" stop-color="#C68B4B"/>
+    </linearGradient>
+    <linearGradient id="woodDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B97B3E"/>
+      <stop offset="100%" stop-color="#8F5824"/>
+    </linearGradient>
+    <linearGradient id="boardSurface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FBF0DF"/>
+      <stop offset="100%" stop-color="#F0D8B8"/>
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E854B"/>
+      <stop offset="100%" stop-color="#1E4D27"/>
+    </linearGradient>
+    <linearGradient id="emberGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF6B2B"/>
+      <stop offset="100%" stop-color="#DC4200"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7C95C"/>
+      <stop offset="100%" stop-color="#E09B24"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#5A3918" flood-opacity="0.14"/>
+    </filter>
+    <filter id="pieceShadow" x="-15%" y="-15%" width="135%" height="145%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#3C230B" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <!-- Soft ambient backdrop ellipses -->
+  <ellipse cx="400" cy="360" rx="310" ry="26" fill="#EBD8BE" opacity="0.55"/>
+  <circle cx="215" cy="145" r="78" fill="#E6F0DF" opacity="0.7"/>
+  <circle cx="595" cy="130" r="64" fill="#FFE8DE" opacity="0.8"/>
+
+  <!-- Decorative botanical leaves behind -->
+  <g opacity="0.85">
+    <path d="M135 280 C105 245, 108 200, 148 182 C158 220, 152 258, 135 280 Z" fill="#2F6B3A"/>
+    <path d="M135 280 C128 242, 136 210, 148 182" stroke="#E6F0DF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M148 292 C110 282, 85 252, 94 222 C128 232, 146 260, 148 292 Z" fill="#50945C"/>
+    <path d="M668 272 C698 240, 694 198, 658 180 C648 216, 652 250, 668 272 Z" fill="#2F6B3A"/>
+    <path d="M668 272 C674 238, 668 206, 658 180" stroke="#E6F0DF" stroke-width="2" stroke-linecap="round"/>
+    <path d="M654 286 C690 278, 714 252, 706 224 C674 232, 656 258, 654 286 Z" fill="#50945C"/>
+  </g>
+
+  <!-- LEFT: Mini Wooden Stacking Rings Toy -->
+  <g filter="url(#softShadow)" transform="translate(122, 185)">
+    <!-- Base -->
+    <rect x="0" y="138" width="112" height="22" rx="11" fill="url(#woodMid)"/>
+    <rect x="48" y="22" width="16" height="120" rx="8" fill="url(#woodLight)"/>
+    <!-- Bottom ring (Leaf Dark) -->
+    <rect x="10" y="112" width="92" height="28" rx="14" fill="url(#leafGrad)"/>
+    <!-- Middle ring (Gold) -->
+    <rect x="20" y="86" width="72" height="27" rx="13.5" fill="url(#goldGrad)"/>
+    <!-- Top ring (Ember Orange) -->
+    <rect x="30" y="61" width="52" height="26" rx="13" fill="url(#emberGrad)"/>
+    <!-- Wooden topper ball -->
+    <circle cx="56" cy="40" r="18" fill="url(#woodLight)"/>
+    <circle cx="50" cy="34" r="4.5" fill="#FFF7EC" opacity="0.55"/>
+  </g>
+
+  <!-- CENTER: Wooden Puzzle Board with One Missing Piece -->
+  <g filter="url(#softShadow)" transform="translate(262, 102)">
+    <!-- Outer wooden tray -->
+    <rect x="0" y="16" width="276" height="232" rx="28" fill="url(#woodMid)"/>
+    <rect x="8" y="8" width="260" height="228" rx="24" fill="url(#woodLight)"/>
+    <!-- Inner recessed tray -->
+    <rect x="24" y="24" width="228" height="196" rx="16" fill="url(#boardSurface)" stroke="#D4A36A" stroke-width="2"/>
+
+    <!-- Top-Left Puzzle Piece (Leaf Green) -->
+    <g filter="url(#pieceShadow)">
+      <path d="M36 36 H134 V72 C146 72 152 80 152 90 C152 100 146 108 134 108 V124 H98 C98 112 90 106 80 106 C70 106 62 112 62 124 H36 V36 Z"
+            fill="url(#leafGrad)" stroke="#17361F" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="58" cy="58" r="5" fill="#E6F0DF" opacity="0.35"/>
+    </g>
+
+    <!-- Bottom-Left Puzzle Piece (Natural Wood) -->
+    <g filter="url(#pieceShadow)">
+      <path d="M36 128 H62 C62 116 70 110 80 110 C90 110 98 116 98 128 H134 V156 C122 156 116 164 116 174 C116 184 122 192 134 192 V208 H36 V128 Z"
+            fill="url(#woodLight)" stroke="#B97B3E" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Subtle wood grain lines -->
+      <path d="M48 152 Q76 146 104 152" stroke="#C68B4B" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+      <path d="M48 176 Q82 170 106 176" stroke="#C68B4B" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/>
+    </g>
+
+    <!-- Bottom-Right Puzzle Piece (Ember Orange) -->
+    <g filter="url(#pieceShadow)">
+      <path d="M138 128 H174 C174 140 182 146 192 146 C202 146 210 140 210 128 H240 V208 H138 V192 C126 192 120 184 120 174 C120 164 126 156 138 156 V128 Z"
+            fill="url(#emberGrad)" stroke="#B63600" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="218" cy="186" r="5" fill="#FFE8DE" opacity="0.4"/>
+    </g>
+
+    <!-- Top-Right: MISSING PIECE CUTOUT (Dashed recessed slot) -->
+    <path d="M140 36 H240 V122 H210 C210 134 202 140 192 140 C182 140 174 134 174 122 H140 V108 C152 108 158 100 158 90 C158 80 152 72 140 72 V36 Z"
+          fill="#FDF8F0" stroke="#FC4D02" stroke-width="2.5" stroke-dasharray="7 6" stroke-linejoin="round"/>
+
+    <!-- Subtle question-dot sparkle in missing slot -->
+    <circle cx="196" cy="78" r="14" fill="#FFE8DE"/>
+    <path d="M191 74 C191 70.5 193.5 68.5 196.5 68.5 C199.5 68.5 201.5 70.5 201.5 73 C201.5 75.5 199.5 76.8 197.5 78 C196.7 78.5 196.2 79.3 196.2 80.5"
+          stroke="#FC4D02" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="196.2" cy="85.2" r="1.7" fill="#FC4D02"/>
+  </g>
+
+  <!-- RIGHT: Cute Wooden Toy Car -->
+  <g filter="url(#softShadow)" transform="translate(556, 232)">
+    <!-- Car body -->
+    <path d="M18 52 C18 38 30 28 46 28 H62 L76 8 C81 2 88 0 96 0 H122 C134 0 144 8 148 20 L156 34 C166 36 172 44 172 54 V74 C172 82 166 88 158 88 H28 C20 88 18 82 18 74 V52 Z"
+          fill="url(#woodLight)" stroke="#C68B4B" stroke-width="1.5"/>
+    <!-- Window cutout -->
+    <path d="M84 12 H118 C126 12 132 17 135 25 L139 34 H72 L84 12 Z" fill="#FDF8F0" stroke="#C68B4B" stroke-width="1.5"/>
+    <!-- Accent stripe -->
+    <rect x="28" y="54" width="134" height="7" rx="3.5" fill="#2F6B3A" opacity="0.22"/>
+    <!-- Left wheel -->
+    <circle cx="52" cy="86" r="24" fill="url(#emberGrad)"/>
+    <circle cx="52" cy="86" r="10" fill="url(#woodLight)"/>
+    <circle cx="52" cy="86" r="4" fill="#8F5824"/>
+    <!-- Right wheel -->
+    <circle cx="136" cy="86" r="24" fill="url(#emberGrad)"/>
+    <circle cx="136" cy="86" r="10" fill="url(#woodLight)"/>
+    <circle cx="136" cy="86" r="4" fill="#8F5824"/>
+  </g>
+
+  <!-- Floating playful sparkles -->
+  <circle cx="242" cy="96" r="5" fill="#FC4D02" opacity="0.7"/>
+  <circle cx="562" cy="92" r="6" fill="#2F6B3A" opacity="0.6"/>
+  <circle cx="585" cy="116" r="3.5" fill="#FC4D02" opacity="0.55"/>
+  <circle cx="222" cy="122" r="3.5" fill="#2F6B3A" opacity="0.45"/>
+</svg>

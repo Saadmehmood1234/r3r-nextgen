@@ -4,9 +4,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export default function ManagementMessage() {
   return (
-    <section className="section-y bg-cream">
-      {/* <div className="container-page grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12"> */}
-      <div className="container-page grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:mr-0 lg:max-w-none lg:pl-[max(2rem,calc((100vw-86rem)/2))] lg:pr-0">
+    <section className="section-y overflow-hidden bg-cream">
+      <div className="container-page grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
         <div>
           <SectionHeading
             eyebrow="Message from Management"
@@ -49,7 +48,7 @@ export default function ManagementMessage() {
           <Media
             src="about/about-management.png"
             alt="Handcrafted wooden giraffe, car, house and stacking toys"
-            className="md:min-h-148 sm:min-h-120 min-h-80 lg:rounded-l-3xl max-lg:rounded-3xl shadow-soft lg:min-h-100"
+            className="min-h-80 rounded-3xl shadow-soft sm:min-h-112 lg:min-h-104"
           />
         </Reveal>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
 import { INQUIRY_TYPES, initialContactState } from "@/lib/contact-schema";
 import Icon from "@/components/ui/Icon";
 import { sendContactMessage } from "@/app/actions/contact";
@@ -17,6 +18,7 @@ function Err({ id, msg }: { id: string; msg?: string }) {
 }
 
 export function ContactForm() {
+  const router = useRouter();
   const [state, action, pending] = useActionState(
     sendContactMessage,
     initialContactState,
@@ -24,8 +26,11 @@ export function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (state.status === "success") formRef.current?.reset();
-  }, [state]);
+    if (state.status === "success") {
+      formRef.current?.reset();
+      router.push("/thank-you");
+    }
+  }, [state, router]);
 
   const v = state.values ?? {};
   const e = state.errors ?? {};
