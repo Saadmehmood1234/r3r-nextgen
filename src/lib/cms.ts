@@ -173,7 +173,10 @@ async function request(
 async function fetchData<T>(path: string): Promise<T | null> {
   const res = await request(path);
   if (!res) return null;
-  if (!res.ok) throw new CmsError(res.status, path);
+  if (!res.ok) {
+    console.error("CMS fetch error:", { status: res.status, url: res.url, path });
+    throw new CmsError(res.status, path);
+  }
   return ((await res.json()) as { data: T }).data;
 }
 
