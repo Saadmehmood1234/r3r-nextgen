@@ -10,6 +10,9 @@ export function ThankYouHero() {
           <h1 className="text-3xl font-extrabold tracking-tight text-leaf-dark sm:text-4xl md:text-5xl">
             Thank You for <span className="text-ember">Reaching Out</span>
           </h1>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+            We&apos;ve received your message and will get back to you soon.
+          </p>
         </Reveal>
 
         <Reveal y={20} delay={0.08} className="mt-8 w-full max-w-2xl">

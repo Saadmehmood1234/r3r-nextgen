@@ -1,12 +1,12 @@
-"use server";
-
-import { cookies } from "next/headers";
+import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { INQUIRY_TYPES, type ContactState } from "@/lib/contact-schema";
 import {
   THANK_YOU_COOKIE,
   THANK_YOU_COOKIE_OPTIONS,
 } from "@/lib/thank-you-cookie";
+
+export const runtime = "nodejs";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^[+\d][\d\s\-().]{6,19}$/;
@@ -20,12 +20,17 @@ const escapeHtml = (s: string) =>
 
 const field = (fd: FormData, key: string) => String(fd.get(key) ?? "").trim();
 
-export async function sendContactMessage(
-  _prev: ContactState,
-  formData: FormData,
-): Promise<ContactState> {
+export async function POST(req: Request) {
+  const formData = await req.formData();
+
+  // Honeypot spam trap
   if (field(formData, "website")) {
-    return { status: "success", message: "Thanks! We'll be in touch soon." };
+    const res = NextResponse.json<ContactState>({
+      status: "success",
+      message: "Thanks! We'll be in touch soon.",
+    });
+    res.cookies.set(THANK_YOU_COOKIE, "contact", THANK_YOU_COOKIE_OPTIONS);
+    return res;
   }
 
   const values = {
@@ -39,6 +44,7 @@ export async function sendContactMessage(
 
   const errors: NonNullable<ContactState["errors"]> = {};
   if (values.name.length < 2) errors.name = "Enter your name.";
+  if (values.name.length > 150) errors.name = "Name is too long.";
   if (!EMAIL_RE.test(values.email))
     errors.email = "Enter a valid email address.";
   if (values.phone && !PHONE_RE.test(values.phone))
@@ -51,12 +57,15 @@ export async function sendContactMessage(
     errors.message = "Message must be under 3000 characters.";
 
   if (Object.keys(errors).length) {
-    return {
-      status: "error",
-      message: "Please fix the highlighted fields.",
-      errors,
-      values,
-    };
+    return NextResponse.json<ContactState>(
+      {
+        status: "error",
+        message: "Please fix the highlighted fields.",
+        errors,
+        values,
+      },
+      { status: 400 },
+    );
   }
 
   const {
@@ -70,12 +79,15 @@ export async function sendContactMessage(
 
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_TO) {
     console.error("Contact form: missing SMTP environment variables");
-    return {
-      status: "error",
-      message:
-        "Email service is not configured. Please call or email us directly.",
-      values,
-    };
+    return NextResponse.json<ContactState>(
+      {
+        status: "error",
+        message:
+          "Email service is not configured. Please call or email us directly.",
+        values,
+      },
+      { status: 500 },
+    );
   }
 
   const port = Number(SMTP_PORT) || 465;
@@ -120,21 +132,23 @@ export async function sendContactMessage(
         </div>`,
     });
 
-    const cookieStore = await cookies();
-    cookieStore.set(THANK_YOU_COOKIE, "contact", THANK_YOU_COOKIE_OPTIONS);
-
-    return {
+    const res = NextResponse.json<ContactState>({
       status: "success",
       message:
         "Thank you! Your message has been sent. Our team will get back to you soon.",
-    };
+    });
+    res.cookies.set(THANK_YOU_COOKIE, "contact", THANK_YOU_COOKIE_OPTIONS);
+    return res;
   } catch (err) {
     console.error("Contact form: sendMail failed", err);
-    return {
-      status: "error",
-      message:
-        "We couldn't send your message. Please try again or email us directly.",
-      values,
-    };
+    return NextResponse.json<ContactState>(
+      {
+        status: "error",
+        message:
+          "We couldn't send your message. Please try again or email us directly.",
+        values,
+      },
+      { status: 500 },
+    );
   }
 }

@@ -1,10 +1,13 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { INQUIRY_TYPES, initialContactState } from "@/lib/contact-schema";
+import {
+  INQUIRY_TYPES,
+  initialContactState,
+  type ContactState,
+} from "@/lib/contact-schema";
 import Icon from "@/components/ui/Icon";
-import { sendContactMessage } from "@/app/actions/contact";
 
 const input =
   "w-full rounded-md border border-leaf-dark/15 bg-white/70 px-4 py-3 text-sm text-ink placeholder:text-muted/80 transition-colors focus:border-ember focus:bg-white focus:outline-none focus:ring-2 focus:ring-ember/20 aria-[invalid=true]:border-red-500";
@@ -19,24 +22,59 @@ function Err({ id, msg }: { id: string; msg?: string }) {
 
 export function ContactForm() {
   const router = useRouter();
-  const [state, action, pending] = useActionState(
-    sendContactMessage,
-    initialContactState,
-  );
   const formRef = useRef<HTMLFormElement>(null);
+  const [state, setState] = useState<ContactState>(initialContactState);
+  const [pending, setPending] = useState(false);
 
-  useEffect(() => {
-    if (state.status === "success") {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+
+    setPending(true);
+    setState((prev) => ({ ...prev, status: "idle", message: "", errors: {} }));
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        body: new FormData(event.currentTarget),
+      });
+      const body = (await res.json().catch(() => null)) as ContactState | null;
+
+      if (!res.ok || body?.status !== "success") {
+        setState(
+          body ?? {
+            status: "error",
+            message:
+              "We couldn't send your message. Please try again or email us directly.",
+          },
+        );
+        return;
+      }
+
+      setState(body);
       formRef.current?.reset();
       router.push("/thank-you");
+    } catch {
+      setState({
+        status: "error",
+        message:
+          "We couldn't send your message. Please try again or email us directly.",
+      });
+    } finally {
+      setPending(false);
     }
-  }, [state, router]);
+  }
 
   const v = state.values ?? {};
   const e = state.errors ?? {};
 
   return (
-    <form ref={formRef} action={action} noValidate className="mt-4 space-y-3">
+    <form
+      ref={formRef}
+      onSubmit={onSubmit}
+      noValidate
+      className="mt-4 space-y-3"
+    >
       {/* Honeypot */}
       <div className="absolute left-[-9999px]" aria-hidden="true">
         <label>
@@ -150,7 +188,11 @@ export function ContactForm() {
       </div>
 
       <div className="flex flex-wrap items-center gap-4 pt-1">
-        <button type="submit" disabled={pending} className="btn-primary px-8 cursor-pointer">
+        <button
+          type="submit"
+          disabled={pending}
+          className="btn-primary cursor-pointer px-8"
+        >
           {pending ? "Sending…" : "Send Message"}
           {!pending && <Icon name="arrow" size={16} />}
         </button>
