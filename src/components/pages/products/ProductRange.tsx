@@ -35,19 +35,19 @@ export default function ProductRange() {
             <RevealItem key={cat.title} className="h-full">
               <Link
                 href="/contact"
-                className="group flex h-full flex-col overflow-hidden rounded-2xl bg-[#f9f4ec] px-2.5 pb-4 pt-3 transition duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-soft"
+                className="flex h-full flex-col overflow-hidden rounded-2xl bg-[#F8ECE3] px-2.5 pb-4 pt-3"
               >
-                <div className="relative aspect-square w-full shrink-0 overflow-hidden rounded-xl bg-[#f9f4ec]">
+                <div className="relative aspect-square w-full shrink-0 overflow-hidden">
                   <Image
                     src={`/images/${cat.img}`}
                     alt={cat.title}
                     fill
                     sizes="(max-width: 639px) 45vw, (max-width: 1279px) 22vw, 11vw"
-                    className="object-contain p-1 transition duration-300 group-hover:scale-105"
+                    className="object-contain"
                   />
                 </div>
                 <div className="flex flex-1 flex-col pt-3 text-center">
-                  <h3 className="text-xs font-extrabold leading-snug text-leaf-dark transition-colors group-hover:text-ember sm:text-[13px]">
+                  <h3 className="text-xs font-extrabold leading-snug text-leaf-dark sm:text-[13px]">
                     {cat.title}
                   </h3>
                   <p className="mt-1.5 text-[11px] leading-relaxed text-ink/75">

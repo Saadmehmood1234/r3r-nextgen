@@ -47,7 +47,7 @@ export default function ArticleView({
         </nav>
       </div>
 
-      <article className="mx-auto w-full max-w-4xl px-5 pt-8 sm:px-8 md:pt-12">
+      <article className="container-page pt-8 md:pt-12">
         {previewBanner && (
           <div className="mb-6 rounded-xl border border-ember/30 bg-ember-soft px-4 py-3 text-xs font-semibold text-ember-dark">
             {previewBanner}
@@ -99,8 +99,8 @@ export default function ArticleView({
               width={image.width ?? 1200}
               height={image.height ?? 675}
               priority
-              sizes="(max-width: 896px) 100vw, 832px"
-              className="h-auto w-full object-cover"
+              sizes="(max-width: 1440px) 100vw, 1376px"
+              className="h-auto max-h-[36rem] w-full object-cover"
             />
           </div>
         )}

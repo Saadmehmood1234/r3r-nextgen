@@ -7,79 +7,93 @@ import { sustainabilityHeroFeatures } from "@/lib/data/quality-sustainability-da
 export default function SustainabilityHero() {
   return (
     <section className="bg-cream">
-      {/* Main Hero Banner */}
-      <div className="relative isolate overflow-hidden bg-cream">
-        {/* Background Photo anchored right so child & blocks stay framed on all screens */}
-        <Image
-          src="/images/quality-sustainability/hero.jpg"
-          alt="Child smiling and building a wooden house with natural wooden blocks"
-          fill
-          priority
-          sizes="100vw"
-          className="-z-20 object-cover object-[72%_center] md:object-right"
-        />
-
-        {/* Smooth left-to-right fade for legibility without covering the child on desktop */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-r from-cream/95 via-cream/85 to-cream/35 md:from-cream md:via-cream/80 md:via-45% md:to-transparent"
-        />
-
-        <div className="container-page relative z-10 flex min-h-104 items-center py-12 md:min-h-120 md:py-16 lg:min-h-136">
-          <div className="max-w-xl">
-            <Reveal y={16}>
-              <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-ember sm:text-sm">
-                <span>Sustainability at R3R NextGen</span>
-                <span
-                  aria-hidden
-                  className="hidden h-0.5 w-14 rounded-full bg-leaf sm:inline-block"
-                />
-              </p>
-            </Reveal>
-
-            <Reveal y={22} delay={0.05}>
-              <h1 className="mt-3 text-3xl font-extrabold leading-[1.12] text-leaf-dark sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-                A Better Way to Make.
-                <span className="mt-1 block text-leaf">
-                  A Better World{" "}
-                  <span className="text-ember">to Grow Into.</span>
-                </span>
-              </h1>
-            </Reveal>
-
-            <Reveal y={18} delay={0.14}>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/90 md:text-base">
-                At R3R NextGen, we believe childhood deserves thoughtful
-                products and a future worth protecting. We bring together
-                responsible material choices, considered design and
-                quality-driven manufacturing to create wooden toys and
-                children&apos;s furniture with lasting value.
-              </p>
-            </Reveal>
-
-            <Reveal y={14} delay={0.22}>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <Button href="#our-approach" variant="primary">
-                  Discover Our Commitment
-                </Button>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* Circular Script Badge on Right (matches design, visible on lg+) */}
+      {/* Main Hero Banner bounded to max-w-[90rem] so ultra-wide monitors never crop the child */}
+      <div className="overflow-hidden bg-cream">
+        <div className="relative isolate mx-auto max-w-[90rem]">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-8 right-6 hidden lg:flex xl:right-10"
+            className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden md:block md:w-[66%] lg:w-[62%] xl:w-[60%]"
           >
-            <div className="flex size-36 flex-col items-center justify-center rounded-full border-2 border-white/80 bg-leaf-dark/90 p-4 text-center text-white shadow-lg backdrop-blur-sm xl:size-40">
-              <Icon name="leaf" className="mb-1 h-5 w-5 text-ember-soft" />
-              <span
-                className="text-xl leading-tight font-bold text-white xl:text-2xl"
-                style={{ fontFamily: "var(--font-script)" }}
-              >
-                Responsible Making for Happier Childhoods
-              </span>
+            <Image
+              src="/images/quality-sustainability/hero.jpg"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 767px) 0px, (max-width: 1440px) 62vw, 870px"
+              className="object-cover object-[68%_center]"
+            />
+            <div className="absolute inset-0 bg-linear-to-r from-cream via-cream/65 via-22% to-transparent" />
+            <div className="absolute inset-y-0 right-0 hidden w-16 bg-linear-to-l from-cream to-transparent 2xl:block" />
+          </div>
+
+          <div className="container-page relative z-10 flex flex-col justify-center py-10 md:min-h-116 md:py-14 lg:min-h-132">
+            <div className="max-w-lg md:max-w-[48%] lg:max-w-xl">
+              <Reveal y={16}>
+                <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-ember sm:text-sm">
+                  <span>Sustainability at R3R NextGen</span>
+                  <span
+                    aria-hidden
+                    className="hidden h-0.5 w-14 rounded-full bg-leaf sm:inline-block"
+                  />
+                </p>
+              </Reveal>
+
+              <Reveal y={22} delay={0.05}>
+                <h1 className="mt-3 text-3xl font-extrabold leading-[1.12] text-leaf-dark sm:text-4xl md:text-5xl lg:text-[3.25rem]">
+                  A Better Way to Make.
+                  <span className="mt-1 block text-leaf">
+                    A Better World{" "}
+                    <span className="text-ember">to Grow Into.</span>
+                  </span>
+                </h1>
+              </Reveal>
+
+              <Reveal y={18} delay={0.14}>
+                <p className="mt-4 max-w-md text-sm leading-relaxed text-ink/90 md:text-base">
+                  At R3R NextGen, we believe childhood deserves thoughtful
+                  products and a future worth protecting. We bring together
+                  responsible material choices, considered design and
+                  quality-driven manufacturing to create wooden toys and
+                  children&apos;s furniture with lasting value.
+                </p>
+              </Reveal>
+
+              <Reveal y={14} delay={0.22}>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Button href="#our-approach" variant="primary">
+                    Discover Our Commitment
+                  </Button>
+                </div>
+              </Reveal>
             </div>
+
+            {/* Circular Script Badge on Right (lg+) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-8 right-6 hidden lg:flex xl:right-10"
+            >
+              <div className="flex size-36 flex-col items-center justify-center rounded-full border-2 border-white/80 bg-leaf-dark/90 p-4 text-center text-white shadow-lg backdrop-blur-sm xl:size-40">
+                <Icon name="leaf" className="mb-1 h-5 w-5 text-ember-soft" />
+                <span
+                  className="text-xl font-bold leading-tight text-white xl:text-2xl"
+                  style={{ fontFamily: "var(--font-script)" }}
+                >
+                  Responsible Making for Happier Childhoods
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile uncropped hero photo below text */}
+          <div className="relative aspect-16/10 w-full md:hidden">
+            <Image
+              src="/images/quality-sustainability/hero.jpg"
+              alt="Child smiling and building a wooden house with natural wooden blocks"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-[70%_center]"
+            />
           </div>
         </div>
       </div>
@@ -99,7 +113,11 @@ export default function SustainabilityHero() {
                         : "border-ember/25 bg-ember-soft text-ember"
                     }`}
                   >
-                    <Icon name={feature.icon} className="size-5" strokeWidth={1.7} />
+                    <Icon
+                      name={feature.icon}
+                      className="size-5"
+                      strokeWidth={1.7}
+                    />
                   </span>
                   <p className="text-sm font-extrabold leading-snug text-leaf-dark">
                     {feature.title}

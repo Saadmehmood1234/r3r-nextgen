@@ -5,8 +5,8 @@ import { whyWhiteLabelPoints } from "@/lib/data/white-label-data";
 
 export default function WhyWhiteLabel() {
   return (
-    <section className="section-y bg-leaf-soft/60">
-      <div className="container-page grid items-center gap-8 lg:grid-cols-[1fr_2.2fr]">
+    <section className="section-y bg-leaf-soft/55">
+      <div className="container-page grid items-center gap-8 lg:grid-cols-[1fr_2.4fr]">
         <Reveal x={-20} y={0} className="min-w-0">
           <h2 className="text-2xl font-extrabold leading-tight text-leaf-dark md:text-3xl">
             Why Go <span className="text-ember">White Label</span> with R3R
@@ -17,25 +17,24 @@ export default function WhyWhiteLabel() {
           </div>
         </Reveal>
 
-        <RevealGroup className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        <RevealGroup className="grid grid-cols-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-5 lg:gap-y-0 lg:divide-x lg:divide-leaf-dark/12">
           {whyWhiteLabelPoints.map((point) => {
             const isEmber = point.accent === "ember";
             return (
-              <RevealItem key={point.title} className="h-full">
-                <div className="card flex h-full flex-col items-center justify-center p-4 text-center">
-                  <span
-                    className={`grid h-11 w-11 place-items-center rounded-full ${
-                      isEmber
-                        ? "bg-ember-soft text-ember"
-                        : "bg-leaf-soft text-leaf"
-                    }`}
-                  >
-                    <Icon name={point.icon} className="h-5 w-5" />
-                  </span>
-                  <p className="mt-2.5 text-xs font-extrabold leading-snug text-leaf-dark">
-                    {point.title}
-                  </p>
-                </div>
+              <RevealItem
+                key={point.title}
+                className="flex flex-col items-center justify-center px-3 text-center"
+              >
+                <span className={isEmber ? "text-ember" : "text-leaf"}>
+                  <Icon
+                    name={point.icon}
+                    className="size-8"
+                    strokeWidth={1.6}
+                  />
+                </span>
+                <p className="mt-2.5 text-xs font-extrabold leading-snug text-leaf-dark sm:text-[13px]">
+                  {point.title}
+                </p>
               </RevealItem>
             );
           })}
