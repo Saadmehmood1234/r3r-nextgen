@@ -1,42 +1,84 @@
-import { CheckList } from "@/components/ui/CheckList";
+import Image from "next/image";
+import Icon from "@/components/ui/Icon";
 import { Media } from "@/components/ui/Media";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { experienceHighlights } from "@/lib/data/products-data";
 
 export default function MoreThanToys() {
   return (
-    <section className="section-y bg-sand/40">
-      <div className="container-page grid items-center gap-8 lg:grid-cols-[0.95fr_1.15fr_1fr] lg:gap-10">
-        <Reveal x={-24} y={0} className="min-w-0">
-          <Media
-            src="products/experiences.png"
-            alt="Natural wooden toy house, tree and building blocks"
-            className="aspect-16/10 rounded-2xl shadow-soft"
-            sizes="(max-width: 1023px) 100vw, 32vw"
-          />
-        </Reveal>
+    <section className="relative isolate overflow-hidden bg-[#fdfbf7]">
+      {/* Flush-left wooden house & tree photo on lg+ with seamless fade into #fdfbf7 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[32%] lg:block xl:w-[34%]"
+      >
+        <Image
+          src="/images/products/experiences.jpg"
+          alt=""
+          fill
+          sizes="34vw"
+          className="object-cover object-left"
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-transparent via-transparent via-75% to-[#fdfbf7]" />
+      </div>
 
-        <div className="min-w-0">
-          <SectionHeading
-            title={
-              <>
-                More Than <span className="text-ember">Just Toys.</span>{" "}
-                <span className="block text-leaf">We Create Experiences.</span>
-              </>
-            }
-            titleColor="text-leaf-dark"
-            text="We believe childhood should be filled with creativity, exploration and meaningful experiences. Our products are developed with attention to functionality, durability, child-friendly design and quality manufacturing."
-          />
+      <div className="container-page section-y">
+        <div className="grid items-center gap-8 lg:grid-cols-[0.88fr_1.15fr_0.97fr] lg:gap-8">
+          {/* Mobile & tablet photo (<lg) */}
+          <Reveal x={-20} y={0} className="lg:hidden">
+            <Media
+              src="products/experiences.jpg"
+              alt="Handcrafted wooden house blocks and green wooden tree"
+              className="aspect-16/10 rounded-2xl shadow-soft"
+              sizes="100vw"
+            />
+          </Reveal>
+
+          {/* Spacer on lg+ */}
+          <div className="hidden lg:block" aria-hidden="true" />
+
+          {/* Middle copy with vertical left accent divider */}
+          <Reveal
+            y={18}
+            className="min-w-0 border-l-2 border-ember/60 pl-5 lg:pl-6"
+          >
+            <h2 className="text-2xl font-extrabold leading-tight text-leaf-dark sm:text-3xl lg:text-[2rem]">
+              More Than <span className="text-ember">Just Toys.</span>{" "}
+              <span className="block text-leaf">We Create Experiences.</span>
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink/85 sm:text-[15px]">
+              We believe childhood should be filled with creativity, exploration
+              and meaningful experiences. Our products are developed with
+              attention to functionality, durability, child-friendly design and
+              quality manufacturing.
+            </p>
+          </Reveal>
+
+          {/* Right 6-item checklist with subtle vertical hairline divider on lg+ */}
+          <Reveal
+            y={20}
+            delay={0.1}
+            className="min-w-0 lg:border-l lg:border-leaf-dark/15 lg:pl-7"
+          >
+            <ul className="space-y-2.5">
+              {experienceHighlights.map((item, idx) => (
+                <li
+                  key={item.text}
+                  className="flex items-center gap-2.5 text-sm font-medium text-ink/90"
+                >
+                  <span
+                    className={`grid size-5 shrink-0 place-items-center rounded-full text-white ${
+                      idx % 2 === 0 ? "bg-leaf" : "bg-ember"
+                    }`}
+                  >
+                    <Icon name="check" className="size-3.5" strokeWidth={2.5} />
+                  </span>
+                  <span>{item.text}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
-
-        <Reveal
-          y={20}
-          delay={0.1}
-          className="min-w-0 lg:border-l lg:border-leaf-dark/10 lg:pl-8"
-        >
-          <CheckList items={experienceHighlights} iconColor="text-leaf" />
-        </Reveal>
       </div>
     </section>
   );

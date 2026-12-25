@@ -1,58 +1,80 @@
+import Image from "next/image";
 import Icon from "@/components/ui/Icon";
 import { Media } from "@/components/ui/Media";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { manufacturingExpertise } from "@/lib/data/products-data";
 
 export default function ManufacturingExpertise() {
   return (
-    <section className="section-y bg-sand/40">
-      <div className="container-page grid items-center gap-8 lg:grid-cols-[0.95fr_1.35fr] lg:gap-12">
-        <Reveal x={-24} y={0} className="min-w-0">
-          <Media
-            src="products/expertise-rainbow.png"
-            alt="Wooden rainbow stacker, house and building blocks"
-            className="aspect-16/10 rounded-2xl shadow-soft"
-            sizes="(max-width: 1023px) 100vw, 40vw"
-          />
-        </Reveal>
+    <section className="relative isolate overflow-hidden bg-[#fdfbf7]">
+      {/* Flush-left wooden rainbow, tree & house on lg+ with soft white/cream fade on right edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[38%] lg:block xl:w-[40%]"
+      >
+        <Image
+          src="/images/products/expertise-rainbow.jpg"
+          alt=""
+          fill
+          sizes="40vw"
+          className="object-cover object-left"
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-transparent via-transparent via-75% to-[#fdfbf7]" />
+      </div>
 
-        <div className="min-w-0">
-          <SectionHeading
-            title={
-              <>
+      <div className="container-page section-y">
+        <div className="grid items-center gap-8 lg:grid-cols-[0.82fr_1.48fr] lg:gap-10">
+          {/* Mobile & tablet visual (<lg) */}
+          <Reveal x={-20} y={0} className="lg:hidden">
+            <Media
+              src="products/expertise-rainbow.jpg"
+              alt="Wooden rainbow stacker, green wooden tree and wooden house blocks"
+              className="aspect-16/10 rounded-2xl shadow-soft"
+              sizes="100vw"
+            />
+          </Reveal>
+
+          {/* Spacer on lg+ */}
+          <div className="hidden lg:block" aria-hidden="true" />
+
+          <div className="min-w-0">
+            <Reveal y={18} className="border-l-2 border-leaf-dark pl-5">
+              <h2 className="text-2xl font-extrabold leading-tight text-leaf-dark sm:text-3xl lg:text-[2rem]">
                 Your Ideas.{" "}
                 <span className="text-ember">Our Manufacturing</span>{" "}
                 <span className="text-leaf">Expertise.</span>
-              </>
-            }
-            titleColor="text-leaf-dark"
-            text="We partner with brands, retailers, distributors and institutional buyers to develop and manufacture customized wooden toys and children's furniture."
-          />
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink/85 sm:text-base">
+                We partner with brands, retailers, distributors and
+                institutional buyers to develop and manufacture customized
+                wooden toys and children&apos;s furniture.
+              </p>
+            </Reveal>
 
-          <RevealGroup className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {manufacturingExpertise.map((item) => {
-              const isEmber = item.accent === "ember";
-              return (
-                <RevealItem key={item.title} className="h-full">
-                  <div className="card flex h-full flex-col items-center justify-center border border-leaf-dark/10 p-4 text-center">
-                    <span
-                      className={`grid h-10 w-10 place-items-center rounded-xl ${
-                        isEmber
-                          ? "bg-ember-soft text-ember"
-                          : "bg-leaf-soft text-leaf"
-                      }`}
-                    >
-                      <Icon name={item.icon} className="h-5 w-5" />
-                    </span>
-                    <p className="mt-2.5 text-xs font-extrabold leading-snug text-leaf-dark">
-                      {item.title}
-                    </p>
-                  </div>
-                </RevealItem>
-              );
-            })}
-          </RevealGroup>
+            <RevealGroup className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
+              {manufacturingExpertise.map((item) => {
+                const isEmber = item.accent === "ember";
+                return (
+                  <RevealItem key={item.title} className="h-full">
+                    <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-leaf-dark/10 bg-white px-3 py-5 text-center shadow-[0_2px_10px_-4px_rgb(23_54_31/0.08)] transition duration-200 hover:-translate-y-0.5 hover:border-ember/35">
+                      <span
+                        className={isEmber ? "text-ember" : "text-leaf-dark"}
+                      >
+                        <Icon
+                          name={item.icon}
+                          className="size-9"
+                          strokeWidth={1.6}
+                        />
+                      </span>
+                      <p className="mt-3 text-xs font-extrabold leading-snug text-leaf-dark sm:text-[13px]">
+                        {item.title}
+                      </p>
+                    </div>
+                  </RevealItem>
+                );
+              })}
+            </RevealGroup>
+          </div>
         </div>
       </div>
     </section>

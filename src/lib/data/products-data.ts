@@ -2,42 +2,42 @@ export const productCategories = [
   {
     title: "Wooden Toys",
     text: "Classic, timeless and engaging toys for all ages.",
-    img: "products/categories/wooden-toys.png",
+    img: "products/categories/wooden-toys.jpg",
   },
   {
     title: "Learning & Educational Toys",
     text: "Hands-on learning for early development.",
-    img: "products/categories/educational-toys.png",
+    img: "products/categories/educational-toys.jpg",
   },
   {
     title: "Activity Toys",
     text: "Interactive toys to build motor and cognitive skills.",
-    img: "products/categories/activity-toys.png",
+    img: "products/categories/activity-toys.jpg",
   },
   {
     title: "Pretend & Role-Play Toys",
     text: "Imaginative play for creative and social development.",
-    img: "products/categories/pretend-play.png",
+    img: "products/categories/pretend-play.jpg",
   },
   {
     title: "Push & Pull Toys",
     text: "Fun movement toys that build balance, coordination and active play.",
-    img: "products/categories/push-pull-toys.png",
+    img: "products/categories/push-pull-toys.jpg",
   },
   {
     title: "Montessori & Developmental Toys",
     text: "Designed to support independent learning and problem-solving.",
-    img: "products/categories/montessori-toys.png",
+    img: "products/categories/montessori-toys.jpg",
   },
   {
     title: "Children's Furniture",
     text: "Safe, sturdy and child-friendly furniture for home, schools and play spaces.",
-    img: "products/categories/childrens-furniture.png",
+    img: "products/categories/childrens-furniture.jpg",
   },
   {
     title: "Custom / OEM Products",
     text: "Tailored designs and manufacturing to meet your brand requirements.",
-    img: "products/categories/custom-products.png",
+    img: "products/categories/custom-products.jpg",
   },
 ];
 
