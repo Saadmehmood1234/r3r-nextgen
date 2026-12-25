@@ -17,11 +17,13 @@ export function pageMeta(
       siteName: site.name,
       type: "website",
       locale: "en_IN",
+      images: ["/images/home/hero.jpg"],
     },
     twitter: {
       card: "summary_large_image",
       title: `${title} | ${site.short}`,
       description,
+      images: ["/images/home/hero.jpg"],
     },
   };
 }

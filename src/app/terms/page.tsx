@@ -4,7 +4,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta(
   "Terms & Conditions",
   "Terms and Conditions governing use of the R3R NextGen (OPC) Pvt. Ltd. website and inquiries.",
-  "/terms",
+  "/terms-and-conditions",
 );
 
 export default TermsAndConditionsPage;

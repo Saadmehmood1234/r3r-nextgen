@@ -159,6 +159,19 @@ export default function InquiryForm() {
 
         <Reveal y={24} delay={0.1}>
           <form onSubmit={onSubmit} className="mt-8" noValidate={false}>
+            {/* Honeypot */}
+            <div className="absolute left-[-9999px]" aria-hidden="true">
+              <label>
+                Website
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </label>
+            </div>
+
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               <Input label="Your Name" name="name" autoComplete="name" />
               <Input
@@ -215,7 +228,7 @@ export default function InquiryForm() {
                 />
               </Field>
 
-              <div className="lg:row-span-2">
+              <div className="min-w-0 lg:row-span-2">
                 <input
                   ref={fileRef}
                   id="oem-file"
@@ -238,14 +251,14 @@ export default function InquiryForm() {
                       onFile(f);
                     }
                   }}
-                  className="flex h-full min-h-40 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-leaf-dark/30 bg-sand/50 p-4 text-center transition hover:border-ember hover:bg-ember-soft/40 focus-within:border-ember"
+                  className="flex h-full min-h-40 w-full cursor-pointer flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-dashed border-leaf-dark/30 bg-sand/50 p-4 text-center transition hover:border-ember hover:bg-ember-soft/40 focus-within:border-ember"
                 >
                   <Icon
                     name="uploadCloud"
-                    className="h-9 w-9 text-leaf-dark"
+                    className="h-9 w-9 shrink-0 text-leaf-dark"
                     strokeWidth={1.4}
                   />
-                  <span className="mt-1 text-sm font-extrabold text-leaf-dark">
+                  <span className="mt-1 max-w-full break-words text-sm font-extrabold leading-snug text-leaf-dark [overflow-wrap:anywhere]">
                     {fileName ?? "Upload Requirement / Reference"}
                   </span>
                   <span className="text-xs text-muted">

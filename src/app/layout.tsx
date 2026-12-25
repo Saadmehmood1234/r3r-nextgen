@@ -42,8 +42,7 @@ export const metadata: Metadata = {
   description: site.description,
   icons: {
     icon: "/icon.png",
-    // Optional: add these if the files exist
-    // apple: "/apple-touch-icon.png",
+    apple: "/icon.png",
   },
   keywords: [
     "wooden toys",
@@ -97,7 +96,9 @@ export default function RootLayout({
       <body>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
         <Header />
         <main>{children}</main>

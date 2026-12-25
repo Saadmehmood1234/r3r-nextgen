@@ -90,7 +90,7 @@ export default function OemHeroSection() {
                   arrow={false}
                   className="rounded-xl!"
                 >
-                  Download Capabilities
+                  View Capabilities
                 </Button>
               </div>
             </Reveal>

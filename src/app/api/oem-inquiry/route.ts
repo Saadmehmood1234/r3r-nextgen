@@ -40,13 +40,52 @@ const escapeHtml = (s: string) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+const ALLOWED_EXTENSIONS = new Set([
+  ".pdf",
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".webp",
+  ".doc",
+  ".docx",
+]);
+
+const ALLOWED_MIME_TYPES = new Set([
+  "application/pdf",
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "",
+]);
+
+function sanitizeFilename(raw: string): string {
+  const base = raw.split(/[/\\]/).pop() ?? "attachment";
+  const cleaned = base.replace(/[^\w.\-() ]+/g, "_").trim();
+  return cleaned.slice(0, 120) || "attachment";
+}
+
 export async function POST(req: Request) {
   const data = await req.formData();
 
+  // Honeypot spam trap
+  if (String(data.get("website") ?? "").trim()) {
+    return NextResponse.json({ ok: true });
+  }
+
   for (const key of REQUIRED) {
-    if (!String(data.get(key) ?? "").trim()) {
+    const val = String(data.get(key) ?? "").trim();
+    if (!val) {
       return NextResponse.json(
         { error: `Missing ${LABELS[key]}` },
+        { status: 400 },
+      );
+    }
+    const maxLen = key === "message" ? 4000 : 200;
+    if (val.length > maxLen) {
+      return NextResponse.json(
+        { error: `${LABELS[key]} is too long.` },
         { status: 400 },
       );
     }
@@ -61,11 +100,23 @@ export async function POST(req: Request) {
   }
 
   const file = data.get("attachment");
-  if (file instanceof File && file.size > 10 * 1024 * 1024) {
-    return NextResponse.json(
-      { error: "Attachment must be under 10 MB." },
-      { status: 413 },
-    );
+  if (file instanceof File && file.size > 0) {
+    if (file.size > 10 * 1024 * 1024) {
+      return NextResponse.json(
+        { error: "Attachment must be under 10 MB." },
+        { status: 413 },
+      );
+    }
+    const ext = (file.name.match(/(\.[^.]+)$/)?.[1] ?? "").toLowerCase();
+    if (!ALLOWED_EXTENSIONS.has(ext) || !ALLOWED_MIME_TYPES.has(file.type)) {
+      return NextResponse.json(
+        {
+          error:
+            "Unsupported file type. Please upload PDF, PNG, JPG, WEBP, DOC, or DOCX.",
+        },
+        { status: 400 },
+      );
+    }
   }
 
   const {
@@ -93,7 +144,7 @@ export async function POST(req: Request) {
     file instanceof File && file.size > 0
       ? [
           {
-            filename: file.name || "attachment",
+            filename: sanitizeFilename(file.name || "attachment"),
             content: Buffer.from(await file.arrayBuffer()),
             contentType: file.type || undefined,
           },
