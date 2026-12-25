@@ -97,6 +97,7 @@ export default function InquiryForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">(
     "idle",
   );
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   function onFile(file?: File | null) {
     setFileError(null);
@@ -114,16 +115,25 @@ export default function InquiryForm() {
     e.preventDefault();
     if (status === "sending") return;
     setStatus("sending");
+    setErrorMsg(null);
+    const form = e.currentTarget;
     try {
       const res = await fetch("/api/oem-inquiry", {
         method: "POST",
-        body: new FormData(e.currentTarget),
+        body: new FormData(form),
       });
-      if (!res.ok) throw new Error("Request failed");
+      if (!res.ok) {
+        const body = (await res.json().catch(() => null)) as { error?: string } | null;
+        setErrorMsg(body?.error ?? "Something went wrong. Please try again or email us directly.");
+        setStatus("error");
+        return;
+      }
       setStatus("sent");
-      e.currentTarget.reset();
+      form.reset();
+      if (fileRef.current) fileRef.current.value = "";
       setFileName(null);
     } catch {
+      setErrorMsg("Something went wrong. Please try again or email us directly.");
       setStatus("error");
     }
   }
@@ -267,7 +277,7 @@ export default function InquiryForm() {
                 )}
                 {status === "error" && (
                   <span className="font-semibold text-ember-dark">
-                    Something went wrong. Please try again or email us directly.
+                    {errorMsg ?? "Something went wrong. Please try again or email us directly."}
                   </span>
                 )}
               </p>

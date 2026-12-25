@@ -27,8 +27,8 @@ type HeroProps = {
     src?: string;
     mobileSrc?: string;
     alt?: string;
-    overlay?: "none" | "light" | "dark";
-    mobileOverlay?: "none" | "light" | "dark";
+    overlay?: "none" | "light" | "dark" | "left" | "light-left";
+    mobileOverlay?: "none" | "light" | "dark" | "left" | "light-left";
     priority?: boolean;
     sizes?: string;
     mobileSizes?: string;
@@ -161,7 +161,11 @@ export function Hero({
       </BackgroundImage>
 
       {showFeatures && features.length > 0 && (
-        <RevealGroup className="container-page grid gap-4 py-8 sm:grid-cols-2 lg:grid-cols-4">
+        <RevealGroup
+          className={`container-page grid gap-4 py-8 sm:grid-cols-2 ${
+            features.length === 5 ? "lg:grid-cols-5" : "lg:grid-cols-4"
+          }`}
+        >
           {features.map((feature) => (
             <RevealItem key={feature.title}>
               <div className="flex items-center gap-3">

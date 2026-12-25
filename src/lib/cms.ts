@@ -1,0 +1,191 @@
+export interface CmsTerm {
+  name: string;
+  slug: string;
+}
+
+export interface CmsImage {
+  url: string;
+  altText: string;
+  width: number | null;
+  height: number | null;
+}
+
+export interface CmsPostSummary {
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  publishedAt: string;
+  updatedAt: string;
+  author: { name: string };
+  featuredImage: CmsImage | null;
+  categories: CmsTerm[];
+  tags: CmsTerm[];
+}
+
+export interface CmsPost extends CmsPostSummary {
+  contentHtml: string;
+  seo: {
+    title: string | null;
+    description: string | null;
+    canonicalUrl: string | null;
+    ogTitle: string | null;
+    ogDescription: string | null;
+    noIndex: boolean;
+  };
+}
+
+export interface CmsPostPage {
+  items: CmsPostSummary[];
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+export interface CmsSite {
+  name: string;
+  defaultLocale: string;
+  timezone: string;
+  primaryDomain: string | null;
+  contentChangedAt: string;
+}
+
+export interface CmsSlugs {
+  items: {
+    slug: string;
+    publishedAt: string;
+    updatedAt: string;
+    noIndex: boolean;
+    canonicalUrl: string | null;
+  }[];
+  total: number;
+  truncated: boolean;
+}
+
+export class CmsError extends Error {
+  constructor(
+    public status: number,
+    path: string,
+  ) {
+    super(`CMS request failed (${status}) for ${path}`);
+  }
+}
+
+function getCmsConfig(): { apiUrl: string; siteKey: string } | null {
+  const apiUrl = process.env.CMS_API_URL?.trim().replace(/\/+$/, "");
+  const siteKey = process.env.CMS_SITE_KEY?.trim();
+  if (!apiUrl || !siteKey) return null;
+
+  try {
+    const parsed = new URL(apiUrl);
+    if (
+      !["http:", "https:"].includes(parsed.protocol) ||
+      parsed.username ||
+      parsed.password ||
+      parsed.search ||
+      parsed.hash ||
+      !parsed.pathname.replace(/\/+$/, "").endsWith("/api/v1")
+    ) {
+      return null;
+    }
+    return { apiUrl, siteKey };
+  } catch {
+    return null;
+  }
+}
+
+export function isCmsConfigured(): boolean {
+  return getCmsConfig() !== null;
+}
+
+async function request(path: string): Promise<Response | null> {
+  const cfg = getCmsConfig();
+  if (!cfg) return null;
+
+  return fetch(`${cfg.apiUrl}/public/${cfg.siteKey}${path}`, {
+    redirect: "manual",
+    next: { revalidate: 60, tags: ["cms"] },
+  });
+}
+
+async function fetchData<T>(path: string): Promise<T | null> {
+  const res = await request(path);
+  if (!res) return null;
+  if (!res.ok) throw new CmsError(res.status, path);
+  return ((await res.json()) as { data: T }).data;
+}
+
+export async function getSite(): Promise<CmsSite | null> {
+  return fetchData<CmsSite>("/site");
+}
+
+export async function listSlugs(): Promise<CmsSlugs> {
+  const result = await fetchData<CmsSlugs>("/slugs");
+  return result ?? { items: [], total: 0, truncated: false };
+}
+
+export async function listCategories(): Promise<
+  (CmsTerm & { description: string | null; postCount: number })[]
+> {
+  const result = await fetchData<
+    (CmsTerm & { description: string | null; postCount: number })[]
+  >("/categories");
+  return result ?? [];
+}
+
+export async function listTags(): Promise<(CmsTerm & { postCount: number })[]> {
+  const result = await fetchData<(CmsTerm & { postCount: number })[]>("/tags");
+  return result ?? [];
+}
+
+export async function listPosts(
+  opts: { page?: number; limit?: number; category?: string; tag?: string } = {},
+): Promise<CmsPostPage> {
+  const q = new URLSearchParams();
+  if (opts.page) q.set("page", String(opts.page));
+  if (opts.limit) q.set("limit", String(opts.limit));
+  if (opts.category) q.set("category", opts.category);
+  if (opts.tag) q.set("tag", opts.tag);
+
+  const result = await fetchData<CmsPostPage>(`/posts${q.size ? `?${q}` : ""}`);
+  return (
+    result ?? {
+      items: [],
+      page: opts.page ?? 1,
+      limit: opts.limit ?? 9,
+      total: 0,
+      totalPages: 1,
+    }
+  );
+}
+
+/** null = not found (draft, unpublished, unknown, or CMS not configured). redirectTo = post was renamed. */
+export async function getPost(
+  slug: string,
+): Promise<{ post: CmsPost } | { redirectTo: string } | null> {
+  const path = `/posts/${encodeURIComponent(slug)}`;
+  const res = await request(path);
+  if (!res) return null;
+  if (res.status === 301) {
+    return {
+      redirectTo: ((await res.json()) as { data: { slug: string } }).data.slug,
+    };
+  }
+  if (res.status === 404) return null;
+  if (!res.ok) throw new CmsError(res.status, path);
+  return { post: ((await res.json()) as { data: CmsPost }).data };
+}
+
+export function parsePage(raw: string | undefined): number {
+  const n = Number(raw ?? "1");
+  return Number.isInteger(n) && n >= 1 ? n : 1;
+}
+
+export function formatPostDate(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

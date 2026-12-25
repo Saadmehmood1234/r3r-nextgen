@@ -1,9 +1,14 @@
+import type { ReactNode } from "react";
 import Icon from "@/components/ui/Icon";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { processSteps } from "@/lib/data/oem-white-label-data";
 
-export default function OemProcess() {
+export default function OemProcess({
+  title,
+}: {
+  title?: ReactNode;
+} = {}) {
   return (
     <section className="section-y bg-sand/40">
       <div className="container-page">
@@ -11,10 +16,12 @@ export default function OemProcess() {
           <SectionHeading
             eyebrow="How It Works"
             title={
-              <>
-                Our OEM{" "}
-                <span className="text-ember">Manufacturing Process</span>
-              </>
+              title ?? (
+                <>
+                  Our OEM{" "}
+                  <span className="text-ember">Manufacturing Process</span>
+                </>
+              )
             }
             text="A structured and transparent product development and manufacturing process to ensure quality, safety and innovation."
           />

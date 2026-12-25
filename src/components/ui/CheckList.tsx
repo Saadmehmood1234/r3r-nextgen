@@ -7,9 +7,10 @@ type CheckListItem = {
 
 type CheckListProps = {
   items: CheckListItem[];
+  iconColor?: string;
 };
 
-export function CheckList({ items }: CheckListProps) {
+export function CheckList({ items, iconColor = "text-ember" }: CheckListProps) {
   return (
     <ul className="mt-4 space-y-3">
       {items.map((item) => (
@@ -19,7 +20,7 @@ export function CheckList({ items }: CheckListProps) {
         >
           <Icon
             name={item.icon}
-            className="mt-0.5 h-4 w-4 shrink-0 text-ember"
+            className={`mt-0.5 h-4 w-4 shrink-0 ${iconColor}`}
             aria-hidden="true"
           />
           <span>{item.text}</span>

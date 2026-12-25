@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import nodemailer from "nodemailer";
 
 export const runtime = "nodejs";
 
@@ -15,30 +16,136 @@ const REQUIRED = [
   "message",
 ] as const;
 
+const LABELS: Record<(typeof REQUIRED)[number], string> = {
+  name: "Name",
+  company: "Company",
+  businessType: "Business Type",
+  market: "Country / Market",
+  email: "Email",
+  phone: "Phone / WhatsApp",
+  category: "Product Category",
+  requirementType: "Requirement Type",
+  quantity: "Estimated Quantity",
+  message: "Message",
+};
+
+const escapeHtml = (s: string) =>
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
 export async function POST(req: Request) {
   const data = await req.formData();
 
   for (const key of REQUIRED) {
     if (!String(data.get(key) ?? "").trim()) {
-      return NextResponse.json({ error: `Missing ${key}` }, { status: 400 });
+      return NextResponse.json(
+        { error: `Missing ${LABELS[key]}` },
+        { status: 400 },
+      );
     }
   }
-  if (!/^\S+@\S+\.\S+$/.test(String(data.get("email")))) {
-    return NextResponse.json({ error: "Invalid email" }, { status: 400 });
+
+  const email = String(data.get("email")).trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    return NextResponse.json(
+      { error: "Please enter a valid email address." },
+      { status: 400 },
+    );
   }
 
   const file = data.get("attachment");
   if (file instanceof File && file.size > 10 * 1024 * 1024) {
-    return NextResponse.json({ error: "File too large" }, { status: 413 });
+    return NextResponse.json(
+      { error: "Attachment must be under 10 MB." },
+      { status: 413 },
+    );
   }
 
-  // TODO: deliver the inquiry (Resend / Nodemailer / CRM / Google Sheet).
-  // Fields: Object.fromEntries(REQUIRED.map((k) => [k, data.get(k)]))
-  // Attachment: file instanceof File ? Buffer.from(await file.arrayBuffer()) : null
-  console.log(
-    "OEM inquiry received:",
-    Object.fromEntries(REQUIRED.map((k) => [k, data.get(k)])),
-  );
+  const {
+    SMTP_HOST,
+    SMTP_PORT,
+    SMTP_USER,
+    SMTP_PASS,
+    CONTACT_TO,
+    CONTACT_FROM,
+  } = process.env;
 
-  return NextResponse.json({ ok: true });
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_TO) {
+    console.error("OEM inquiry: missing SMTP environment variables");
+    return NextResponse.json(
+      { error: "Email service is not configured." },
+      { status: 500 },
+    );
+  }
+
+  const values = Object.fromEntries(
+    REQUIRED.map((k) => [k, String(data.get(k) ?? "").trim()]),
+  ) as Record<(typeof REQUIRED)[number], string>;
+
+  const attachments =
+    file instanceof File && file.size > 0
+      ? [
+          {
+            filename: file.name || "attachment",
+            content: Buffer.from(await file.arrayBuffer()),
+            contentType: file.type || undefined,
+          },
+        ]
+      : [];
+
+  const port = Number(SMTP_PORT) || 465;
+
+  try {
+    const transporter = nodemailer.createTransport({
+      host: SMTP_HOST,
+      port,
+      secure: port === 465,
+      auth: { user: SMTP_USER, pass: SMTP_PASS },
+    });
+
+    const detailRows = REQUIRED.filter((k) => k !== "message").map((k) => [
+      LABELS[k],
+      values[k],
+    ]);
+
+    if (attachments.length > 0) {
+      detailRows.push(["Attachment", attachments[0].filename]);
+    }
+
+    await transporter.sendMail({
+      from: `"R3R NextGen Website" <${CONTACT_FROM || SMTP_USER}>`,
+      to: CONTACT_TO,
+      replyTo: `"${values.name.replace(/"/g, "")}" <${values.email}>`,
+      subject: `[${values.requirementType}] Manufacturing Inquiry from ${values.company} (${values.name})`,
+      text:
+        detailRows.map(([k, v]) => `${k}: ${v}`).join("\n") +
+        `\n\nMessage:\n${values.message}`,
+      html: `
+        <div style="font-family:Arial,sans-serif;max-width:600px;color:#1f2a22">
+          <h2 style="color:#17361f;margin:0 0 16px">New Manufacturing Inquiry</h2>
+          <table style="border-collapse:collapse;width:100%">
+            ${detailRows
+              .map(
+                ([k, v]) =>
+                  `<tr><td style="padding:6px 14px 6px 0;color:#5f6b62;white-space:nowrap;vertical-align:top">${escapeHtml(k)}</td><td style="padding:6px 0;font-weight:600">${escapeHtml(v)}</td></tr>`,
+              )
+              .join("")}
+          </table>
+          <h3 style="color:#17361f;margin:20px 0 8px">Message</h3>
+          <p style="white-space:pre-wrap;line-height:1.6;background:#fdf8f0;padding:14px;border-radius:8px">${escapeHtml(values.message)}</p>
+        </div>`,
+      attachments,
+    });
+
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    console.error("OEM inquiry: sendMail failed", err);
+    return NextResponse.json(
+      { error: "Failed to send inquiry. Please try again later." },
+      { status: 500 },
+    );
+  }
 }

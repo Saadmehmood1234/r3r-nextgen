@@ -1,24 +1,28 @@
 import { pageMeta } from "@/lib/seo";
-import { PageHero } from "@/components/sections/PageHero";
-import { QualitySection } from "@/components/sections/QualitySection";
-import { WhyChoose } from "@/components/sections/WhyChoose";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import SustainabilityHero from "@/components/pages/quality-sustainability/Hero";
+import OurApproach from "@/components/pages/quality-sustainability/OurApproach";
+import SustainabilityPillars from "@/components/pages/quality-sustainability/SustainabilityPillars";
+import NaturalMaterials from "@/components/pages/quality-sustainability/NaturalMaterials";
+import QualityAndSafety from "@/components/pages/quality-sustainability/QualityAndSafety";
+import OurManufacturing from "@/components/pages/quality-sustainability/OurManufacturing";
+import SustainabilityCta from "@/components/pages/quality-sustainability/SustainabilityCta";
+
 export const metadata = pageMeta(
   "Quality & Sustainability",
   "Our commitment to safe, compliant, sustainable materials and responsible manufacturing.",
   "/quality-sustainability",
 );
 
-export default function Page() {
+export default function QualitySustainabilityPage() {
   return (
     <>
-      <PageHero
-        title="Quality & Sustainability"
-        text="A responsible tomorrow, built on strict quality standards and sustainable practice."
-      />
-      <QualitySection />
-      <WhyChoose />
-      <CtaBanner />
+      <SustainabilityHero />
+      <OurApproach />
+      <SustainabilityPillars />
+      <NaturalMaterials />
+      <QualityAndSafety />
+      <OurManufacturing />
+      <SustainabilityCta />
     </>
   );
 }

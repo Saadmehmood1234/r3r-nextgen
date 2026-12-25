@@ -1,27 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins, Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/lib/site";
 
-const heading = Poppins({
-  subsets: ["latin"],
+const heading = localFont({
+  src: [
+    { path: "./fonts/poppins-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/poppins-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-heading",
-  weight: ["600", "700"],
   display: "swap",
 });
-const body = Poppins({
-  subsets: ["latin"],
+const body = localFont({
+  src: [
+    { path: "./fonts/poppins-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/poppins-500.woff2", weight: "500", style: "normal" },
+  ],
   variable: "--font-body",
-  weight: ["400", "500"],
   display: "swap",
 });
 // Handwritten accent text ("Play Learn Grow", "Thoughtful Toys...")
-const script = Caveat({
-  subsets: ["latin"],
+const script = localFont({
+  src: [
+    { path: "./fonts/caveat-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/caveat-700.woff2", weight: "700", style: "normal" },
+  ],
   variable: "--font-script",
-  weight: ["500", "700"],
   display: "swap",
 });
 

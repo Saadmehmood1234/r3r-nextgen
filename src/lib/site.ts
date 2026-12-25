@@ -33,26 +33,27 @@ export const nav: NavItem[] = [
       {
         label: "Manufacturing Process",
         description: "Our end-to-end manufacturing approach",
-        href: "/manufacturing",
+        href: "/manufacturing/process",
         icon: "settings",
       },
       {
         label: "OEM Manufacturing",
         description: "Custom product development & contract manufacturing",
-        href: "/oem-white-label#oem",
+        href: "/manufacturing/oem",
         icon: "blocks",
       },
       {
         label: "White Label Manufacturing",
         description: "Ready-to-market products under your brand",
-        href: "/oem-white-label#white-label",
+        href: "/manufacturing/white-label",
         icon: "tag",
       },
     ],
   },
   { label: "Products", href: "/products" },
-  { label: "Global Supply", href: "/manufacturing#global-supply" },
+  { label: "Global Supply", href: "/global-supply" },
   { label: "Sustainability", href: "/quality-sustainability" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact Us", href: "/contact" },
 ];
 

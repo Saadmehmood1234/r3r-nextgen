@@ -4,6 +4,7 @@ type MediaProps = {
   src: string;
   alt: string;
   className?: string;
+  imageClassName?: string;
   sizes?: string;
   priority?: boolean;
 };
@@ -12,6 +13,7 @@ export function Media({
   src,
   alt,
   className = "",
+  imageClassName = "",
   sizes = "(max-width: 768px) 100vw, 50vw",
   priority = false,
 }: MediaProps) {
@@ -25,7 +27,7 @@ export function Media({
         fill
         sizes={sizes}
         priority={priority}
-        className="object-cover"
+        className={`object-cover ${imageClassName}`}
       />
     </div>
   );

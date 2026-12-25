@@ -44,6 +44,9 @@ import {
   User,
   UploadCloud,
   ChevronDown,
+  Ship,
+  Plane,
+  FileText,
   type LucideProps,
   Hammer,
 } from "lucide-react";
@@ -96,6 +99,9 @@ const map: Record<string, ComponentType<LucideProps>> = {
   user: User,
   uploadCloud: UploadCloud,
   chevronDown: ChevronDown,
+  ship: Ship,
+  plane: Plane,
+  fileText: FileText,
 };
 
 export default function Icon({

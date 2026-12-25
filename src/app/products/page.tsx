@@ -1,22 +1,28 @@
 import { pageMeta } from "@/lib/seo";
-import { PageHero } from "@/components/sections/PageHero";
-import { ProductWorld } from "@/components/sections/ProductWorld";
-import { CtaBanner } from "@/components/sections/CtaBanner";
+import ProductsHero from "@/components/pages/products/Hero";
+import ProductRange from "@/components/pages/products/ProductRange";
+import MoreThanToys from "@/components/pages/products/MoreThanToys";
+import MaterialsStrip from "@/components/pages/products/MaterialsStrip";
+import ConceptToCreation from "@/components/pages/products/ConceptToCreation";
+import ManufacturingExpertise from "@/components/pages/products/ManufacturingExpertise";
+import ProductsCta from "@/components/pages/products/ProductsCta";
+
 export const metadata = pageMeta(
   "Products",
-  "Explore wooden toys, educational products, play systems, children's furniture and custom products from R3R NextGen.",
+  "Explore wooden toys, educational products, activity toys, pretend play, Montessori toys, children's furniture and custom OEM products from R3R NextGen.",
   "/products",
 );
 
-export default function Page() {
+export default function ProductsPage() {
   return (
     <>
-      <PageHero
-        title="Our Product World"
-        text="Wooden toys and children's furniture that inspire learning, creativity and active play."
-      />
-      <ProductWorld showCta={false} />
-      <CtaBanner />
+      <ProductsHero />
+      <ProductRange />
+      <MoreThanToys />
+      <MaterialsStrip />
+      <ConceptToCreation />
+      <ManufacturingExpertise />
+      <ProductsCta />
     </>
   );
 }
