@@ -13,26 +13,10 @@ export function ManufacturingSection() {
     <section className="overflow-hidden bg-cream">
       <div className="mx-auto grid max-w-[90rem] grid-cols-1 items-stretch lg:grid-cols-2 lg:gap-8">
         <Reveal x={-28} y={0} className="min-w-0">
-          {/* <Media
-            src="home/manufacturing.png"
-            alt="Craftsman working in the R3R NextGen workshop"
-            className="block aspect-2/1 lg:hidden xl:block lg:rounded-r-2xl xl:aspect-auto xl:min-h-full"
-          />
-
           <Media
             src="home/manufacturing.png"
             alt="Craftsman working in the R3R NextGen workshop"
-            className="hidden aspect-4/3 lg:block xl:hidden rounded-r-2xl"
-          /> */}
-          <Media
-            src="home/manufacturing.png"
-            alt="Craftsman working in the R3R NextGen workshop"
-            className="block aspect-5/3 lg:rounded-r-2xl 2xl:hidden"
-          />
-          <Media
-            src="home/manufacturing1.png"
-            alt="Craftsman working in the R3R NextGen workshop"
-            className="hidden aspect-2/1 lg:rounded-r-2xl 2xl:block"
+            className="block aspect-5/3 lg:rounded-r-2xl"
           />
         </Reveal>
         <Reveal
