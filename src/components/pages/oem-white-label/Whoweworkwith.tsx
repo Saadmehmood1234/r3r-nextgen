@@ -22,7 +22,7 @@ export default function WhoWeWorkWith() {
             />
           </Reveal>
 
-          <RevealGroup className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <RevealGroup className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {audiences.map((a, i) => (
               <RevealItem
                 key={a.title}
