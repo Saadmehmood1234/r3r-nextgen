@@ -193,7 +193,7 @@ export const audiences = [
   { icon: "blocks", title: "Toy Brands", text: "OEM-brand product lines" },
   { icon: "store", title: "Retailers", text: "Private-label collections" },
   { icon: "box", title: "Distributors", text: "Bulk sourcing" },
-  { icon: "user", title: "Importers", text: "Export-ready products" },
+  // { icon: "user", title: "Importers", text: "Export-ready products" },
   {
     icon: "shoppingCart",
     title: "eCommerce Brands",
