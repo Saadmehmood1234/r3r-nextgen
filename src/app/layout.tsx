@@ -74,18 +74,72 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const sameAs = (process.env.NEXT_PUBLIC_SOCIAL_LINKS ?? "")
+    .split(",")
+    .map((u) => u.trim())
+    .filter((u) => /^https?:\/\//i.test(u));
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.name,
-    url: site.url,
-    email: site.email,
-    telephone: site.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: site.address,
-      addressCountry: "IN",
-    },
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${site.url}/#organization`,
+        name: site.name,
+        alternateName: site.short,
+        url: site.url,
+        logo: `${site.url}/images/logo/logo.png`,
+        email: site.email,
+        telephone: site.phone,
+        description: site.description,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress:
+            "Plot No. 9, Street No. F, Sector – 7B, Model Economic Township, Village – Sondhi",
+          addressLocality: "Jhajjar",
+          addressRegion: "Haryana",
+          postalCode: "124105",
+          addressCountry: "IN",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: site.phone,
+          email: site.email,
+          contactType: "sales",
+          areaServed: "Worldwide",
+          availableLanguage: ["English", "Hindi"],
+        },
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${site.url}/#website`,
+        url: site.url,
+        name: site.name,
+        description: site.description,
+        publisher: { "@id": `${site.url}/#organization` },
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": `${site.url}/#factory`,
+        name: site.name,
+        url: site.url,
+        image: `${site.url}/images/home/hero.jpg`,
+        telephone: site.phone,
+        email: site.email,
+        openingHours: "Mo-Sa 09:00-18:00",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress:
+            "Plot No. 9, Street No. F, Sector – 7B, Model Economic Township, Village – Sondhi",
+          addressLocality: site.address,
+          addressRegion: "Haryana",
+          postalCode: "124105",
+          addressCountry: "IN",
+        },
+        parentOrganization: { "@id": `${site.url}/#organization` },
+      },
+    ],
   };
   
   return (
